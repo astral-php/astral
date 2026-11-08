@@ -44,8 +44,11 @@
                 ],
                 'Composants' => [
                     'ecosystem'       => 'Apps / Core / Composants',
-                    'astral-starter'  => 'astral-starter',
-                    'astral-blog'     => 'astral-blog 1.0',
+                    'astral-starter'  => 'astral-starter 2.1',
+                    'astral-blog'     => 'astral-blog 2.0',
+                    'astral-forum'    => 'astral-forum 1.0',
+                    'astral-shop'     => 'astral-shop 2.0',
+                    'astral-forge'    => 'astral-forge 0.5',
                 ],
                 'Évolutions' => [
                     'evolutions' => 'Évolutions & backlog',
@@ -159,15 +162,16 @@
                     (routeur, DI, auth, validateur, mailer, cache, CLI, error handler…) dans une architecture
                     simple à comprendre, à étendre et à tester.
                     <span class="block mt-1 text-xs text-indigo-200">
-                        Documentation à jour pour Astral MVC <strong>v2.1.1</strong>
-                        (<code class="text-indigo-100">astral-core</code> ^2.1 — PHP 8.3+, Role enum — starter / forum / blog / shop alignés feuille 2.1).
+                        Documentation hub <strong>v2.1.2</strong>
+                        (<code class="text-indigo-100">astral-core</code> ^2.1 — PHP 8.3+ —
+                        starter · blog · forum · shop · <strong>forge 0.5 @dev</strong>).
                     </span>
                 </p>
             </div>
 
             <h2 class="text-xl font-bold text-gray-900 mb-3" id="intro-install">Installation rapide</h2>
             <p class="text-gray-600 text-sm mb-3">
-                Via Packagist (branche <strong>2.x</strong>, actuelle <strong>2.1.1</strong>) :
+                Hub / démo (branche <strong>2.x</strong>, actuelle <strong>2.1.2</strong>) :
             </p>
             <?php codeBlock('bash', <<<'CODE'
 composer create-project astral-php/astral:^2.1 mon-projet
@@ -176,9 +180,14 @@ cp .env.example .env
 # éditer .env puis :
 php -S localhost:8080 -t public
 CODE) ?>
-            <p class="text-gray-500 text-xs mt-3 mb-3">
-                Version exacte : <code class="bg-gray-100 px-1 rounded">composer create-project astral-php/astral:2.1.1 mon-projet</code>
-                · Boutique : <code class="bg-gray-100 px-1 rounded">composer create-project astral-php/astral-shop:^2.0 ma_boutique</code>
+            <p class="text-gray-500 text-xs mt-3 mb-4">
+                Apps officielles (feuille 2.1) :
+                <code class="bg-gray-100 px-1 rounded">astral-starter:^2.1</code>
+                · <code class="bg-gray-100 px-1 rounded">astral-blog:^2.0</code>
+                · <code class="bg-gray-100 px-1 rounded">astral-forum:^1.0</code>
+                · <code class="bg-gray-100 px-1 rounded">astral-shop:^2.0</code>
+                · <code class="bg-gray-100 px-1 rounded">astral-forge:^0.5</code> (préversion <strong>@dev</strong>)
+                — détails dans <a href="#ecosystem" class="text-indigo-600 hover:underline">Apps / Core / Composants</a>.
             </p>
             <p class="text-gray-600 text-sm mb-3">Depuis un clone Git :</p>
             <?php codeBlock('bash', <<<'CODE'
@@ -1328,7 +1337,7 @@ CODE) ?>
             <?php codeBlock('env', <<<'CODE'
 # Application
 APP_NAME="Mon Application"
-APP_VERSION=2.1.1
+APP_VERSION=2.1.2
 APP_ENV=development        # development | production
 APP_DEBUG=true             # true → stack trace 500 + dump utile en dev
 APP_TIMEZONE=Europe/Paris
@@ -2037,17 +2046,17 @@ CODE) ?>
                 Orientation produit :
                 les <strong>applications</strong> s’installent via <code>composer create-project</code>,
                 les <strong>composants</strong> via <code>composer require</code>,
-                la fondation partagée est <code class="bg-gray-100 px-1 rounded text-xs">astral-php/astral-core</code> <strong>2.1.0</strong>
+                la fondation partagée est <code class="bg-gray-100 px-1 rounded text-xs">astral-php/astral-core</code> <strong>^2.1</strong>
                 (<a href="https://github.com/astral-php/astral-core" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>).
             </p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6 text-sm">
                 <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-4">
                     <p class="font-semibold text-indigo-800 mb-1">Applications</p>
-                    <p class="text-xs text-indigo-700"><code>create-project</code> — <code>astral</code> (démo) ; <strong>astral-starter</strong> ; <strong>astral-forum</strong> ; <strong>astral-blog</strong> ; <strong>astral-shop</strong></p>
+                    <p class="text-xs text-indigo-700"><code>create-project</code> — <code>astral</code> (hub/doc) ; <strong>starter</strong> ; <strong>blog</strong> ; <strong>forum</strong> ; <strong>shop</strong> ; <strong>forge</strong> (@dev)</p>
                 </div>
                 <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-4">
                     <p class="font-semibold text-emerald-800 mb-1">Core</p>
-                    <p class="text-xs text-emerald-700"><code>astral-core</code> <strong>2.1.0</strong> —
+                    <p class="text-xs text-emerald-700"><code>astral-core</code> <strong>^2.1</strong> —
                         <a href="https://github.com/astral-php/astral-core" class="underline hover:text-emerald-900" target="_blank" rel="noopener">astral-php/astral-core</a></p>
                 </div>
                 <div class="rounded-xl border border-amber-100 bg-amber-50/50 p-4">
@@ -2074,7 +2083,7 @@ CODE) ?>
                     <tbody class="divide-y divide-gray-100 bg-white">
                         <tr class="bg-emerald-50/40">
                             <td class="px-4 py-3 font-mono text-xs">astral-php/astral-core</td>
-                            <td class="px-4 py-3 text-gray-600">Moteur (HTTP, DI, router, auth, DAO, vues, CLI) — fondation <strong>1.2.3</strong>.</td>
+                            <td class="px-4 py-3 text-gray-600">Moteur (HTTP, DI, router, auth, DAO, vues, CLI) — fondation <strong>^2.1</strong> (PHP 8.3+, Role enum).</td>
                             <td class="px-4 py-3">
                                 <a href="https://github.com/astral-php/astral-core" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>
                                 ·
@@ -2109,18 +2118,42 @@ CODE) ?>
                         <tr class="bg-emerald-50/50">
                             <td class="px-4 py-3 font-mono text-xs">astral-php/astral-starter</td>
                             <td class="px-4 py-3 text-gray-600">
-                                <strong>Application</strong> base vierge (<code>create-project</code>) — auth, admin, layout simple.
+                                <strong>Application</strong> base vierge — auth, admin, UI nova-green.
                                 Voir <a href="#astral-starter" class="text-indigo-600 hover:underline">section dédiée</a>.
                             </td>
-                            <td class="px-4 py-3 text-emerald-700 text-xs font-medium">0.1.0</td>
+                            <td class="px-4 py-3 text-emerald-700 text-xs font-medium">2.1.2</td>
                         </tr>
                         <tr class="bg-emerald-50/50">
                             <td class="px-4 py-3 font-mono text-xs">astral-php/astral-blog</td>
                             <td class="px-4 py-3 text-gray-600">
-                                <strong>Application</strong> blog 1.0 (<code>create-project</code>) — base starter + métier.
+                                <strong>Application</strong> blog — UI nova-orange.
                                 Voir <a href="#astral-blog" class="text-indigo-600 hover:underline">section dédiée</a>.
                             </td>
+                            <td class="px-4 py-3 text-emerald-700 text-xs font-medium">2.0.2</td>
+                        </tr>
+                        <tr class="bg-emerald-50/50">
+                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-forum</td>
+                            <td class="px-4 py-3 text-gray-600">
+                                <strong>Application</strong> forum communauté — UI nova-maroon.
+                                Voir <a href="#astral-forum" class="text-indigo-600 hover:underline">section dédiée</a>.
+                            </td>
                             <td class="px-4 py-3 text-emerald-700 text-xs font-medium">1.0.0</td>
+                        </tr>
+                        <tr class="bg-emerald-50/50">
+                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-shop</td>
+                            <td class="px-4 py-3 text-gray-600">
+                                <strong>Application</strong> boutique — UI nova-blue.
+                                Voir <a href="#astral-shop" class="text-indigo-600 hover:underline">section dédiée</a>.
+                            </td>
+                            <td class="px-4 py-3 text-emerald-700 text-xs font-medium">2.0.2</td>
+                        </tr>
+                        <tr class="bg-amber-50/50">
+                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-forge</td>
+                            <td class="px-4 py-3 text-gray-600">
+                                <strong>Générateur / atelier</strong> — préversion <strong>@dev</strong>, UI nova-red.
+                                Voir <a href="#astral-forge" class="text-indigo-600 hover:underline">section dédiée</a>.
+                            </td>
+                            <td class="px-4 py-3 text-amber-700 text-xs font-medium">0.5.0</td>
                         </tr>
                         <tr class="bg-emerald-50/50">
                             <td class="px-4 py-3 font-mono text-xs">astral-php/astral-extend-orm</td>
@@ -2151,73 +2184,152 @@ CODE) ?>
 
         <!-- ─────────────────── ASTRAL-STARTER ─────────────────── -->
         <section id="astral-starter">
-            <h2 class="text-2xl font-bold text-gray-900 mb-4">astral-starter <span class="text-sm font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full align-middle">0.1.0</span></h2>
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">astral-starter <span class="text-sm font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full align-middle">2.1.2</span></h2>
             <p class="text-gray-600 text-sm mb-4">
-                Application <strong>from scratch</strong> : base vierge pour démarrer un projet sans le bruit de la démo MVC.
+                Application <strong>from scratch</strong> : base vierge (PHP 8.3+, <code>astral-core:^2.1</code>, UI <strong>nova-green</strong>).
                 Installation :
-                <code class="bg-gray-100 px-1 rounded text-xs">composer create-project astral-php/astral-starter</code>
+                <code class="bg-gray-100 px-1 rounded text-xs">composer create-project astral-php/astral-starter:^2.1 mon-app</code>
                 ·
                 <a href="https://packagist.org/packages/astral-php/astral-starter" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a>
                 ·
                 <a href="https://github.com/astral-php/astral-starter" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>.
             </p>
-            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Périmètre cible</h3>
+            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Périmètre</h3>
             <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-4">
-                <li>Dépendance <code>astral-php/astral-core</code></li>
                 <li>Auth : login / register / logout (premier compte = admin)</li>
-                <li>Admin : gestion des utilisateurs / rôles</li>
-                <li>Layout simple + page d’accueil avec liens GitHub et site officiel</li>
-                <li><strong>Sans</strong> articles démo, API sample, <code>/docs</code> embarquée, blog</li>
+                <li>Admin : gestion des utilisateurs / rôles (Role enum)</li>
+                <li>Layout nova-green + page d’accueil</li>
+                <li><strong>Sans</strong> métier blog/shop/forum — socle pour apps custom ou <a href="#astral-forge" class="text-indigo-600 hover:underline">Forge</a> (recettes blank)</li>
             </ul>
             <p class="text-gray-500 text-xs">
-                Sert de socle à <a href="#astral-blog" class="text-indigo-600 hover:underline">astral-blog 1.0</a>
-                et aux projets métier custom.
+                Socle de <a href="#astral-blog" class="text-indigo-600 hover:underline">astral-blog</a>,
+                <a href="#astral-forum" class="text-indigo-600 hover:underline">astral-forum</a>,
+                <a href="#astral-shop" class="text-indigo-600 hover:underline">astral-shop</a>.
             </p>
         </section>
 
         <!-- ─────────────────── ASTRAL-BLOG ─────────────────── -->
         <section id="astral-blog">
-            <h2 class="text-2xl font-bold text-gray-900 mb-4">astral-blog <span class="text-sm font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full align-middle">1.0.0</span></h2>
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">astral-blog <span class="text-sm font-medium text-orange-700 bg-orange-50 px-2 py-0.5 rounded-full align-middle">2.0.2</span></h2>
             <p class="text-gray-600 text-sm mb-4">
-                Application blog complète (<code>create-project</code>) basée sur
-                <a href="#astral-starter" class="text-indigo-600 hover:underline">astral-starter</a> + métier blog.
+                Application blog complète (<code>create-project</code>), UI <strong>nova-orange</strong>, core ^2.1.
                 Installation :
-                <code class="bg-gray-100 px-1 rounded text-xs">composer create-project astral-php/astral-blog</code>
+                <code class="bg-gray-100 px-1 rounded text-xs">composer create-project astral-php/astral-blog:^2.0 mon-blog</code>
                 ·
                 <a href="https://packagist.org/packages/astral-php/astral-blog" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a>
                 ·
                 <a href="https://github.com/astral-php/astral-blog" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>.
             </p>
+            <p class="text-amber-800 text-xs mb-4 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
+                App <strong>prête à l’emploi</strong> : évoluer le métier se fait dans le code du projet.
+                Ne pas confondre avec la recette Forge <code>blog-lite</code> (scaffold génératif).
+            </p>
 
-            <h3 class="font-semibold text-gray-800 mt-6 mb-2">Fonctionnalités (1.0)</h3>
+            <h3 class="font-semibold text-gray-800 mt-6 mb-2">Fonctionnalités</h3>
             <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-4">
                 <li>Auth + admin utilisateurs (hérités du starter)</li>
-                <li>Tables <code>blog_posts</code>, <code>blog_categories</code>, <code>blog_tags</code>, <code>blog_post_tag</code>, <code>blog_comments</code></li>
-                <li>Front : <code>/blog</code> (+ <code>?q=</code>), <code>/blog/:slug</code>, catégorie, tag, commentaires (pending → modération)</li>
-                <li>Admin : CRUD posts / catégories / tags + modération <code>/admin/blog/comments</code></li>
-                <li>UI starter (Fraunces / DM Sans, accent vert) — pas de dépendance <code>astral-template</code></li>
+                <li>Posts, catégories, tags, commentaires (modération)</li>
+                <li>Front <code>/blog</code> + admin CRUD</li>
             </ul>
 
             <h3 class="font-semibold text-gray-800 mt-6 mb-2">Démarrage</h3>
-            <pre class="bg-gray-900 text-green-400 text-xs rounded-xl p-4 overflow-x-auto mb-3"><code>composer create-project astral-php/astral-blog mon-blog
+            <pre class="bg-gray-900 text-green-400 text-xs rounded-xl p-4 overflow-x-auto mb-3"><code>composer create-project astral-php/astral-blog:^2.0 mon-blog
 cd mon-blog
 cp .env.example .env
 php bin/console migrate
-composer run serve   # http://127.0.0.1:8083</code></pre>
+composer run serve</code></pre>
+            <p class="text-gray-500 text-xs">
+                Voir aussi <a href="#auth" class="text-indigo-600 hover:underline">Auth &amp; Rôles</a>.
+            </p>
+        </section>
+
+        <!-- ─────────────────── ASTRAL-FORUM ─────────────────── -->
+        <section id="astral-forum">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">astral-forum <span class="text-sm font-medium text-rose-800 bg-rose-50 px-2 py-0.5 rounded-full align-middle">1.0.0</span></h2>
             <p class="text-gray-600 text-sm mb-4">
-                Puis <code>/register</code> (premier compte = admin) → <code>/admin/blog/posts</code>.
+                Forum communauté (<code>create-project</code>), UI <strong>nova-maroon</strong>, core ^2.1 — jalon <strong>1.0.0</strong> stable.
+                Installation :
+                <code class="bg-gray-100 px-1 rounded text-xs">composer create-project astral-php/astral-forum:^1.0 mon-forum</code>
+                ·
+                <a href="https://packagist.org/packages/astral-php/astral-forum" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a>
+                ·
+                <a href="https://github.com/astral-php/astral-forum" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>.
+            </p>
+            <p class="text-amber-800 text-xs mb-4 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
+                App <strong>prête à l’emploi</strong> (pas d’ajout de modules via Forge atelier).
+            </p>
+            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Fonctionnalités (1.0)</h3>
+            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-4">
+                <li>Forums, sujets, messages · recherche · notifications</li>
+                <li>Rôles communauté · FAQ rédacteur · setup initial</li>
+                <li>UI Nova Maroon Light</li>
+            </ul>
+            <pre class="bg-gray-900 text-green-400 text-xs rounded-xl p-4 overflow-x-auto mb-3"><code>composer create-project astral-php/astral-forum:^1.0 mon-forum
+cd mon-forum
+cp .env.example .env
+php bin/console migrate</code></pre>
+        </section>
+
+        <!-- ─────────────────── ASTRAL-SHOP ─────────────────── -->
+        <section id="astral-shop">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">astral-shop <span class="text-sm font-medium text-blue-800 bg-blue-50 px-2 py-0.5 rounded-full align-middle">2.0.2</span></h2>
+            <p class="text-gray-600 text-sm mb-4">
+                Boutique e-commerce (<code>create-project</code>), UI <strong>nova-blue</strong> (premier thème Nova des apps), core ^2.1.
+                Installation :
+                <code class="bg-gray-100 px-1 rounded text-xs">composer create-project astral-php/astral-shop:^2.0 ma_boutique</code>
+                ·
+                <a href="https://packagist.org/packages/astral-php/astral-shop" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a>
+                ·
+                <a href="https://github.com/astral-php/astral-shop" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>.
+            </p>
+            <p class="text-amber-800 text-xs mb-4 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
+                App <strong>prête à l’emploi</strong> — catalogue, panier, paiements ; pas d’extension modules via Forge.
+            </p>
+            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Fonctionnalités</h3>
+            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-4">
+                <li>Catalogue, stock, panier · worker / cache</li>
+                <li>Paiements (Stripe / PayPal) · shipping (Colissimo / Mondial Relay…)</li>
+            </ul>
+            <pre class="bg-gray-900 text-green-400 text-xs rounded-xl p-4 overflow-x-auto mb-3"><code>composer create-project astral-php/astral-shop:^2.0 ma_boutique
+cd ma_boutique
+cp .env.example .env
+php bin/console migrate</code></pre>
+        </section>
+
+        <!-- ─────────────────── ASTRAL-FORGE ─────────────────── -->
+        <section id="astral-forge">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">astral-forge <span class="text-sm font-medium text-red-800 bg-red-50 px-2 py-0.5 rounded-full align-middle">0.5.0 @dev</span></h2>
+            <p class="text-gray-600 text-sm mb-4">
+                Générateur et <strong>atelier</strong> Astral (UI <strong>nova-red</strong>) — préversion <strong>@dev</strong> jusqu’à 1.0.0.
+                Installation :
+                <code class="bg-gray-100 px-1 rounded text-xs">composer create-project astral-php/astral-forge:^0.5 astral-forge</code>
+                ·
+                <a href="https://packagist.org/packages/astral-php/astral-forge" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a>
+                ·
+                <a href="https://github.com/astral-php/astral-forge" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>.
             </p>
 
-            <h3 class="font-semibold text-gray-800 mt-6 mb-2">Auth &amp; inscriptions</h3>
-            <p class="text-gray-600 text-sm mb-2">
-                Comme dans Astral MVC : le <strong>premier compte</strong> créé est <code>admin</code>.
-                L’admin paramètre ensuite le mode d’inscription dans le <code>.env</code> du projet hôte :
+            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Ce que fait 0.5</h3>
+            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-4">
+                <li>Wizard <code>/forge/new</code> — recettes <strong>blank</strong> · <strong>blog-lite</strong> · <strong>api-json</strong></li>
+                <li><strong>Mes projets</strong> — registre, migrate / rollback, créer un module, purge</li>
+                <li>Préflight PHP + Composer · jobs async sous Apache Windows (Laragon)</li>
+            </ul>
+            <p class="text-gray-600 text-sm mb-3">
+                Les apps officielles (blog, forum, shop, hub) seront installables depuis Forge en mode
+                <strong>app prête</strong> (migrate oui · pas de « créer un module ») — prévu en 0.6 / vitrine.
             </p>
-            <pre class="bg-gray-900 text-green-400 text-xs rounded-xl p-4 overflow-x-auto mb-3"><code>AUTH_REGISTRATION=direct   # ou confirm</code></pre>
-            <p class="text-gray-500 text-xs">
-                Voir aussi la section <a href="#auth" class="text-indigo-600 hover:underline">Auth &amp; Rôles</a>
-                et le README du package.
-            </p>
+            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Suite</h3>
+            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-4">
+                <li>QA parcours complets (Win + Linux) → <strong>0.6</strong> si ajustements → <strong>1.0.0</strong> stable</li>
+                <li>Sous Laragon, renseigner souvent <code>FORGE_PHP_BIN</code> / <code>FORGE_COMPOSER_BIN</code> dans le <code>.env</code></li>
+            </ul>
+            <pre class="bg-gray-900 text-green-400 text-xs rounded-xl p-4 overflow-x-auto mb-3"><code>composer create-project astral-php/astral-forge:^0.5 astral-forge
+cd astral-forge
+cp .env.example .env
+# FORGE_PHP_BIN=...  FORGE_COMPOSER_BIN=...  (Laragon)
+php bin/console migrate
+composer run serve   # puis /forge</code></pre>
         </section>
 
         <!-- ─────────────────── EVOLUTIONS ─────────────────── -->
@@ -2241,21 +2353,24 @@ composer run serve   # http://127.0.0.1:8083</code></pre>
                     ['✅', 'ErrorHandler & dump/dd',         'Handlers globaux, pages 403/404/500 debug-aware, dump() / dd(). PHP 8.3+.',                                                                                                  true,  'done'],
                     ['✅', 'Écosystème astral-*',           'Packagist : form, vite, utilities, template, auth-extra, extend-orm, payment, paypal, shipping, worker, testing, debug, cache, twide…',                                                                                    true,  'done'],
                     ['✅', 'astral-auth-extra (0.1.0)',     'Throttling, remember-me, journal login. Package optionnel.',                                                                                                                                true,  'done'],
-                    ['✅', 'astral-core (^2.1)',            'Package astral-php/astral-core 2.1 — PHP 8.3+, Role enum, Cache. Hub astral 2.1.1.',                                                                              true,  'done'],
-                    ['✅', 'astral-starter (app)',          '2.1.x — create-project : auth, admin, UI nova-green. Packagist / GitHub.',                                                                                                                    true,  'done'],
-                    ['✅', 'astral-forum (app)',            '0.1.x — forums, sujets, FAQ, UI nova-maroon. Packagist / GitHub.',                                                                                                                    true,  'done'],
-                    ['✅', 'astral-blog (app)',             '2.0.x — create-project blog, UI nova-orange. Packagist / GitHub.',                                                                                                                    true,  'done'],
-                    ['✅', 'astral-shop (app)',             '2.0.0 — worker, cache, stock ; PayPal + shipping ; UI nova-indigo. Packagist.',                                                                                                  true,  'done'],
+                    ['✅', 'astral-core (^2.1)',            'Package astral-php/astral-core ^2.1 — PHP 8.3+, Role enum, Cache. Hub astral 2.1.2.',                                                                              true,  'done'],
+                    ['✅', 'astral-starter (app)',          '2.1.2 — create-project : auth, admin, UI nova-green.',                                                                                                                    true,  'done'],
+                    ['✅', 'astral-forum (app)',            '1.0.0 — forums, FAQ, setup, UI nova-maroon — stable.',                                                                                                                    true,  'done'],
+                    ['✅', 'astral-blog (app)',             '2.0.2 — blog complet, UI nova-orange.',                                                                                                                    true,  'done'],
+                    ['✅', 'astral-shop (app)',             '2.0.2 — e-commerce, worker/cache, PayPal/shipping, UI nova-blue.',                                                                                                  true,  'done'],
+                    ['✅', 'astral-forge 0.5 (atelier)',    'Mes projets · migrate · module · préversion @dev (nova-red). Suite : QA → 0.6 éventuel → 1.0.',                                                                                                  true,  'done'],
+                    ['🧭', 'Forge 1.0 + vitrine apps',      'QA Win/Linux · install apps prêtes (blog/forum/shop/hub) depuis Forge · DoD.',                                                                                                                     false, 'haute'],
+                    ['📚', 'Hub = doc locale complète',     'Sync systématique hub /docs à chaque jalon feuille (Forge, Forum…). Refonte Nova hub plus tard.',                                                                                                                     false, 'haute'],
                     ['✅', 'astral-paypal / shipping',      'PayPal Orders v2 · shipping barèmes Colissimo/MR (packages dédiés).',                                                                                                  true,  'done'],
-                    ['✅', 'astral-extend-orm / payment / debug', 'ORM léger, Stripe payment, debug — Packagist + sandbox (Stripe / MailPit).',                                                                                                                true,  'done'],
+                    ['✅', 'astral-extend-orm / payment / debug', 'ORM léger, Stripe payment, debug — Packagist + sandbox.',                                                                                                                true,  'done'],
                     ['✅', 'astral-testing 0.1',             'HttpTestCase, factories, fakes — Packagist.',                                                                                                  true,  'done'],
-                    ['✅', 'astral-worker (queue)',          'Package astral-php/astral-worker — file DB/Redis/sync, jobs mail/PDF, CLI worker:work (utilisé par astral-shop).',                                                                                                                                true,  'done'],
-                    ['🌍', 'Internationalisation',            'Système i18n minimaliste avec fichiers de traduction PHP/JSON, locale par session.',                                                                                                                     false, 'moyenne'],
-                    ['📊', 'Dashboard admin',                'Interface back-office générique (liste des entités, statistiques, gestion des rôles).',                                                                                                                   false, 'moyenne'],
-                    ['🔒', 'OAuth / Social login',           'Connexion via Google/GitHub grâce à un adapter léger (ex. league/oauth2-client).',                                                                                                                       false, 'basse'],
-                    ['🔌', 'WebSockets',                     'Temps réel via Ratchet ou Swoole — sort volontairement du minimalisme du framework.',                                                                                                                    false, 'basse'],
-                    ['✅', 'ORM léger — Relations',           'hasMany() + belongsTo() dans AbstractDao. Exemples : CategoryDao, ArticleDao. Philosophie : pas de lazy-loading, relations explicites.',      true,  'done'],
-                    ['✅', 'Assets pipeline (Vite)',        'Via le package optionnel astral-vite : Vite, Tailwind, manifest, stubs.',                                                                                                                                     true,  'done'],
+                    ['✅', 'astral-worker (queue)',          'File DB/Redis/sync, jobs mail/PDF — utilisé par astral-shop.',                                                                                                                                true,  'done'],
+                    ['🌍', 'Internationalisation',            'i18n minimaliste PHP/JSON, locale par session.',                                                                                                                     false, 'moyenne'],
+                    ['📊', 'Dashboard admin',                'Back-office générique (entités, stats, rôles).',                                                                                                                   false, 'moyenne'],
+                    ['🔒', 'OAuth / Social login',           'Google/GitHub via adapter léger.',                                                                                                                       false, 'basse'],
+                    ['🔌', 'WebSockets',                     'Temps réel — hors minimalisme MVP.',                                                                                                                    false, 'basse'],
+                    ['✅', 'ORM léger — Relations',           'hasMany() + belongsTo() dans AbstractDao — relations explicites.',      true,  'done'],
+                    ['✅', 'Assets pipeline (Vite)',        'Package astral-vite : Vite, Tailwind, manifest.',                                                                                                                                     true,  'done'],
                 ];
 
                 $priorityBadge = [

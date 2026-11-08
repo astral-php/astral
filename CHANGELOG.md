@@ -7,6 +7,12 @@ et ce projet respecte le [Versioning Sémantique](https://semver.org/lang/fr/).
 
 ---
 
+## [2.1.2] — 2026-11-08
+
+### Modifié
+
+- `/docs` : rattrapage écosystème — **forge 0.5 @dev**, forum **1.0**, shop **2.0** (nova-blue), versions starter/blog/core corrigées ; nav Composants + backlog Évolutions
+
 ## [2.1.1] — 2026-10-31
 
 ### Modifié
