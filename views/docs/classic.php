@@ -1,12 +1,12 @@
 <!-- Vue : docs/index — Documentation Astral MVC -->
 
 <!-- Sidebar + contenu côte à côte -->
-<div class="flex gap-8 items-start">
+<div class="docs-layout">
 
     <!-- ─── Sidebar de navigation (accordéon) ─── -->
-    <aside class="hidden lg:block w-60 shrink-0 sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto">
-        <nav id="docs-nav" class="bg-white rounded-2xl border border-gray-100 shadow-sm p-3 text-sm">
-            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-2">Sommaire</p>
+    <aside class="docs-sidebar">
+        <nav id="docs-nav" class="docs-nav">
+            <p class="docs-nav-title">Sommaire</p>
             <?php
             $navGroups = [
                 'Démarrer' => [
@@ -48,7 +48,7 @@
                     'astral-blog'     => 'astral-blog 2.0',
                     'astral-forum'    => 'astral-forum 1.0',
                     'astral-shop'     => 'astral-shop 2.0',
-                    'astral-forge'    => 'astral-forge 0.5',
+                    'astral-forge'    => 'astral-forge 1.0',
                 ],
                 'Évolutions' => [
                     'evolutions' => 'Évolutions & backlog',
@@ -60,21 +60,21 @@
                 $sectionIds = implode(' ', array_keys($sections));
             ?>
             <details
-                class="docs-acc group border-b border-gray-50 last:border-0"
+                class="docs-acc"
                 data-sections="<?= htmlspecialchars($sectionIds) ?>"
                 <?= $openByDefault ? 'open' : '' ?>
             >
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-2 py-2.5 font-semibold text-indigo-700 hover:bg-indigo-50 select-none [&::-webkit-details-marker]:hidden">
-                    <span class="text-xs uppercase tracking-wider"><?= htmlspecialchars($groupLabel) ?></span>
-                    <svg class="h-4 w-4 shrink-0 text-indigo-400 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <summary class="docs-acc-summary">
+                    <span class="docs-acc-label"><?= htmlspecialchars($groupLabel) ?></span>
+                    <svg class="docs-acc-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                         <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
                     </svg>
                 </summary>
-                <ul class="space-y-0.5 pb-2 pl-1">
+                <ul class="docs-acc-list">
                     <?php foreach ($sections as $id => $label): ?>
                     <li>
                         <a href="#<?= $id ?>"
-                           class="docs-nav-link block px-2 py-1.5 rounded-lg text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 transition">
+                           class="docs-nav-link">
                             <?= htmlspecialchars($label) ?>
                         </a>
                     </li>
@@ -104,9 +104,9 @@
                 var link = nav.querySelector('a[href="#' + id + '"]');
                 if (link) {
                     nav.querySelectorAll('.docs-nav-link').forEach(function (a) {
-                        a.classList.remove('bg-indigo-50', 'text-indigo-700', 'font-medium');
+                        a.classList.remove('docs-nav-link-active');
                     });
-                    link.classList.add('bg-indigo-50', 'text-indigo-700', 'font-medium');
+                    link.classList.add('docs-nav-link-active');
                 }
             }
 
@@ -129,48 +129,49 @@
     </aside>
 
     <!-- ─── Corps de la documentation ─── -->
-    <div class="flex-1 min-w-0 space-y-16 prose prose-gray max-w-none">
+    <div class="docs-main">
 
         <?php
         // Helper : afficher un bloc de code
         function codeBlock(string $lang, string $code): void {
-            echo '<div class="bg-gray-900 text-gray-100 rounded-xl overflow-x-auto text-xs font-mono mt-3">';
-            echo '<div class="flex items-center gap-2 bg-gray-800 px-4 py-2 text-gray-400 text-xs">';
-            echo '<span class="w-2 h-2 bg-red-400 rounded-full"></span>';
-            echo '<span class="w-2 h-2 bg-yellow-400 rounded-full"></span>';
-            echo '<span class="w-2 h-2 bg-green-400 rounded-full"></span>';
-            echo '<span class="ml-2">' . htmlspecialchars($lang) . '</span>';
+            echo '<div class="docs-codeblock">';
+            echo '<div class="docs-codeblock-bar">';
+            echo '<span class="docs-codeblock-dot docs-codeblock-dot--red"></span>';
+            echo '<span class="docs-codeblock-dot docs-codeblock-dot--yellow"></span>';
+            echo '<span class="docs-codeblock-dot docs-codeblock-dot--green"></span>';
+            echo '<span class="docs-codeblock-lang">' . htmlspecialchars($lang) . '</span>';
             echo '</div>';
-            echo '<pre class="p-4 overflow-x-auto">' . htmlspecialchars(trim($code)) . '</pre>';
+            echo '<pre class="docs-codeblock-pre">' . htmlspecialchars(trim($code)) . '</pre>';
             echo '</div>';
         }
         ?>
 
         <!-- ─────────────────── INTRO ─────────────────── -->
-        <section id="intro">
-            <div class="bg-gradient-to-br from-indigo-600 to-indigo-800 text-white rounded-2xl p-8 mb-6">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="text-3xl font-mono font-bold bg-white/20 px-3 py-1 rounded-lg">✦</span>
+        <section id="intro" class="docs-section">
+            <div class="docs-hero">
+                <div class="docs-hero-head">
+                    <span class="docs-hero-mark">✦</span>
                     <div>
-                        <h1 class="text-3xl font-bold">Astral MVC</h1>
-                        <p class="text-indigo-200 text-sm">Framework PHP 8.3+ &mdash; Minimaliste &bull; Moderne &bull; Orienté objet</p>
+                        <h1 class="docs-hero-title">Astral Docs</h1>
+                        <p class="docs-hero-tagline">Hub documentation technique · PHP 8.3+ · Minimaliste · Sans magie</p>
                     </div>
                 </div>
-                <p class="text-indigo-100 leading-relaxed">
-                    Astral MVC est un micro-framework PHP 8.3+ (compatible <strong class="text-white">8.3 → 8.5</strong>) sans dépendance externe inutile.
-                    Son objectif : vous donner <strong class="text-white">tous les outils essentiels</strong> d'une vraie application web
-                    (routeur, DI, auth, validateur, mailer, cache, CLI, error handler…) dans une architecture
-                    simple à comprendre, à étendre et à tester.
-                    <span class="block mt-1 text-xs text-indigo-200">
-                        Documentation hub <strong>v2.1.2</strong>
-                        (<code class="text-indigo-100">astral-core</code> ^2.1 — PHP 8.3+ —
-                        starter · blog · forum · shop · <strong>forge 0.5 @dev</strong>).
+                <p class="docs-hero-lead">
+                    Référence développeur du micro-framework Astral MVC (PHP <strong class="docs-hero-strong">8.3 → 8.5</strong>) :
+                    routeur, DI, auth, validateur, mailer, cache, CLI, error handler — architecture explicite, sans magie.
+                    <strong class="docs-hero-strong">Doc MVP + tutoriels</strong> →
+                    <a class="docs-link" href="https://astral-php.dev/docs" target="_blank" rel="noopener">astral-php.dev</a>.
+                    Ce hub reste la <strong class="docs-hero-strong">documentation technique approfondie</strong>.
+                    <span class="docs-hero-meta">
+                        Hub docs <strong>v2.1.2</strong>
+                        · <code class="docs-hero-code">astral-core</code> ^2.2 — PHP 8.3+ —
+                        starter · blog · forum · shop · forge 1.0 · rôle interne <strong>astral-docs</strong>.
                     </span>
                 </p>
             </div>
 
-            <h2 class="text-xl font-bold text-gray-900 mb-3" id="intro-install">Installation rapide</h2>
-            <p class="text-gray-600 text-sm mb-3">
+            <h2 class="docs-h2" id="intro-install">Installation rapide</h2>
+            <p class="docs-p docs-p--sm">
                 Hub / démo (branche <strong>2.x</strong>, actuelle <strong>2.1.2</strong>) :
             </p>
             <?php codeBlock('bash', <<<'CODE'
@@ -180,16 +181,16 @@ cp .env.example .env
 # éditer .env puis :
 php -S localhost:8080 -t public
 CODE) ?>
-            <p class="text-gray-500 text-xs mt-3 mb-4">
+            <p class="docs-muted docs-muted--xs">
                 Apps officielles (feuille 2.1) :
-                <code class="bg-gray-100 px-1 rounded">astral-starter:^2.1</code>
-                · <code class="bg-gray-100 px-1 rounded">astral-blog:^2.0</code>
-                · <code class="bg-gray-100 px-1 rounded">astral-forum:^1.0</code>
-                · <code class="bg-gray-100 px-1 rounded">astral-shop:^2.0</code>
-                · <code class="bg-gray-100 px-1 rounded">astral-forge:^0.5</code> (préversion <strong>@dev</strong>)
-                — détails dans <a href="#ecosystem" class="text-indigo-600 hover:underline">Apps / Core / Composants</a>.
+                <code class="docs-code">astral-starter:^2.1</code>
+                · <code class="docs-code">astral-blog:^2.0</code>
+                · <code class="docs-code">astral-forum:^1.0</code>
+                · <code class="docs-code">astral-shop:^2.0</code>
+                · <code class="docs-code">astral-forge:^1.0</code> (stable)
+                — détails dans <a href="#ecosystem" class="docs-link">Apps / Core / Composants</a>.
             </p>
-            <p class="text-gray-600 text-sm mb-3">Depuis un clone Git :</p>
+            <p class="docs-p docs-p--sm">Depuis un clone Git :</p>
             <?php codeBlock('bash', <<<'CODE'
 git clone https://github.com/astral-php/astral.git
 cd astral
@@ -200,8 +201,8 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── STRUCTURE ─────────────────── -->
-        <section id="structure">
-            <h2 class="text-2xl font-bold text-gray-900 mb-4">Structure du projet</h2>
+        <section id="structure" class="docs-section">
+            <h2 class="docs-h2">Structure du projet</h2>
             <?php codeBlock('text', <<<'CODE'
 astral-mvc/
 ├── bin/
@@ -265,7 +266,7 @@ astral-mvc/
 │   ├── docs/                        # Documentation (cette page)
 │   ├── errors/                      # 403, 404, 500
 │   ├── home/
-│   ├── layout/main.php              # Layout principal (Tailwind CSS)
+│   ├── layout/main.php              # Layout principal (Nova Design)
 │   ├── profile/
 │   └── user/
 ├── storage/
@@ -277,14 +278,14 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── ROUTER ─────────────────── -->
-        <section id="router">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Router</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Router</code> — Routeur HTTP à expressions régulières.
+        <section id="router" class="docs-section">
+            <h2 class="docs-h2">Router</h2>
+            <p class="docs-p">
+                <code class="docs-code">Core\Router</code> — Routeur HTTP à expressions régulières.
                 Supporte tous les verbes HTTP, les paramètres dynamiques, les middlewares par route et les groupes.
             </p>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Enregistrer des routes</h3>
+            <h3 class="docs-h3">Enregistrer des routes</h3>
             <?php codeBlock('php', <<<'CODE'
 // config/routes.php
 return function (Router $router): void {
@@ -313,7 +314,7 @@ return function (Router $router): void {
 };
 CODE) ?>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Verb spoofing (formulaires HTML)</h3>
+            <h3 class="docs-h3">Verb spoofing (formulaires HTML)</h3>
             <?php codeBlock('html', <<<'CODE'
 <form method="POST" action="/users/42">
     <input type="hidden" name="_method" value="DELETE">
@@ -323,10 +324,10 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── CONTAINER ─────────────────── -->
-        <section id="container">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Container (Injection de dépendances)</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Container</code> — Conteneur IoC léger
+        <section id="container" class="docs-section">
+            <h2 class="docs-h2">Container (Injection de dépendances)</h2>
+            <p class="docs-p">
+                <code class="docs-code">Core\Container</code> — Conteneur IoC léger
                 avec support du autowiring, singletons et liaisons personnalisées.
             </p>
             <?php codeBlock('php', <<<'CODE'
@@ -349,10 +350,10 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── CONTROLLER ─────────────────── -->
-        <section id="controller">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Contrôleurs</h2>
-            <p class="text-gray-600 mb-4">
-                Étendre <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Controller\AbstractController</code>
+        <section id="controller" class="docs-section">
+            <h2 class="docs-h2">Contrôleurs</h2>
+            <p class="docs-p">
+                Étendre <code class="docs-code">Controller\AbstractController</code>
                 pour bénéficier des helpers <code>render</code>, <code>redirect</code>, <code>json</code> et <code>validate</code>.
             </p>
             <?php codeBlock('php', <<<'CODE'
@@ -413,10 +414,10 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── VIEW ─────────────────── -->
-        <section id="view">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Vues</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\View</code> — Moteur de templates PHP natif.
+        <section id="view" class="docs-section">
+            <h2 class="docs-h2">Vues</h2>
+            <p class="docs-p">
+                <code class="docs-code">Core\View</code> — Moteur de templates PHP natif.
                 Les vues sont chargées depuis <code>views/</code> et utilisent le layout <code>views/layout/main.php</code>.
                 Les variables passées à <code>render()</code> sont disponibles directement dans le template.
             </p>
@@ -427,16 +428,16 @@ CODE) ?>
     <p><?= htmlspecialchars($article->title, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endforeach ?>
 CODE) ?>
-            <p class="text-gray-500 text-sm mt-3">
+            <p class="docs-muted">
                 Dans le layout, les variables globales <code>$auth</code>, <code>$csrf</code>, <code>$session</code>, <code>$viewEngine</code> sont injectées automatiquement.
             </p>
 
-            <h3 class="font-semibold text-gray-800 mt-6 mb-2">Partials (vues réutilisables)</h3>
-            <p class="text-gray-600 mb-2">
+            <h3 class="docs-h3">Partials (vues réutilisables)</h3>
+            <p class="docs-p">
                 <code>renderPartial()</code> et l’alias <code>partial()</code> permettent d’inclure une vue sans layout. La variable <code>$viewEngine</code> est disponible dans toutes les vues (nom dédié pour éviter tout conflit avec une donnée <code>view</code>) : utilisez <code>$viewEngine->partial('partials/nom', $data)</code> pour insérer un bloc réutilisable (flash, erreur de champ, pagination, etc.).
             </p>
-            <p class="text-gray-600 mb-2">Convention : <code>views/partials/</code>. Partials fournis (Tailwind CSS) :</p>
-            <ul class="list-disc list-inside text-gray-600 text-sm mb-3 space-y-0.5">
+            <p class="docs-p">Convention : <code>views/partials/</code>. Partials fournis (Nova / hub.css) :</p>
+            <ul class="docs-list">
                 <li><code>partials/flash</code> — messages flash success/error (utilise <code>$session</code>)</li>
                 <li><code>partials/validation-errors</code> — liste globale d’erreurs (<code>$errors</code>)</li>
                 <li><code>partials/field-error</code> — message sous un champ (<code>$field</code>, <code>$errors</code>)</li>
@@ -452,10 +453,10 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── REQUEST ─────────────────── -->
-        <section id="request">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Request</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Request</code> — Encapsule la requête HTTP courante.
+        <section id="request" class="docs-section">
+            <h2 class="docs-h2">Request</h2>
+            <p class="docs-p">
+                <code class="docs-code">Core\Request</code> — Encapsule la requête HTTP courante.
             </p>
             <?php codeBlock('php', <<<'CODE'
 $request->method();          // 'GET', 'POST', 'PUT', 'DELETE', …
@@ -471,10 +472,10 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── RESPONSE ─────────────────── -->
-        <section id="response">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Response</h2>
-            <p class="text-gray-600 mb-4">
-                Trois classes dans <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Http\</code> :
+        <section id="response" class="docs-section">
+            <h2 class="docs-h2">Response</h2>
+            <p class="docs-p">
+                Trois classes dans <code class="docs-code">Core\Http\</code> :
                 <code>Response</code>, <code>JsonResponse</code>, <code>RedirectResponse</code>.
                 Les retourner depuis un contrôleur — le Router se charge de les envoyer.
             </p>
@@ -496,10 +497,10 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── SESSION ─────────────────── -->
-        <section id="session">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Session &amp; Messages flash</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Session</code> — Wrapper de session avec messages flash.
+        <section id="session" class="docs-section">
+            <h2 class="docs-h2">Session &amp; Messages flash</h2>
+            <p class="docs-p">
+                <code class="docs-code">Core\Session</code> — Wrapper de session avec messages flash.
             </p>
             <?php codeBlock('php', <<<'CODE'
 $session->set('cart', $items);
@@ -516,16 +517,16 @@ if ($session->hasFlash('success')) {
     echo $session->getFlash('success');  // consomme le message
 }
 CODE) ?>
-            <p class="text-gray-500 text-sm mt-3">
+            <p class="docs-muted">
                 Les flash <code>success</code> et <code>error</code> sont affichés par le layout via le partial <code>partials/flash</code>.
             </p>
         </section>
 
         <!-- ─────────────────── VALIDATOR ─────────────────── -->
-        <section id="validator">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Validator</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Validator</code> — Validation déclarative des données entrantes.
+        <section id="validator" class="docs-section">
+            <h2 class="docs-h2">Validator</h2>
+            <p class="docs-p">
+                <code class="docs-code">Core\Validator</code> — Validation déclarative des données entrantes.
             </p>
             <?php codeBlock('php', <<<'CODE'
 $v = Validator::make($data, [
@@ -545,16 +546,16 @@ if ($v->fails()) {
 // $errors['name'][0]  → premier message d'erreur pour le champ name
 CODE) ?>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Règles disponibles</h3>
-            <div class="overflow-x-auto">
-                <table class="min-w-full text-sm border border-gray-200 rounded-xl overflow-hidden">
-                    <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+            <h3 class="docs-h3">Règles disponibles</h3>
+            <div class="docs-table-wrap">
+                <table class="docs-table">
+                    <thead class="docs-thead">
                         <tr>
-                            <th class="px-4 py-2 text-left">Règle</th>
-                            <th class="px-4 py-2 text-left">Description</th>
+                            <th class="docs-th">Règle</th>
+                            <th class="docs-th">Description</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="docs-tbody">
                         <?php foreach ([
                             ['required',     'Champ obligatoire (non vide)'],
                             ['min:N',        'Longueur (string) ou valeur (int) ≥ N'],
@@ -568,8 +569,8 @@ CODE) ?>
                             ['regex:/pat/',  'Correspond à l\'expression régulière'],
                         ] as [$r, $d]): ?>
                         <tr>
-                            <td class="px-4 py-2 font-mono text-indigo-600"><?= htmlspecialchars($r) ?></td>
-                            <td class="px-4 py-2 text-gray-600"><?= htmlspecialchars($d) ?></td>
+                            <td class="docs-td docs-td--mono docs-td--accent"><?= htmlspecialchars($r) ?></td>
+                            <td class="docs-td"><?= htmlspecialchars($d) ?></td>
                         </tr>
                         <?php endforeach ?>
                     </tbody>
@@ -578,10 +579,10 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── CSRF ─────────────────── -->
-        <section id="csrf">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Protection CSRF</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\CsrfGuard</code> — Protection automatique contre les attaques CSRF.
+        <section id="csrf" class="docs-section">
+            <h2 class="docs-h2">Protection CSRF</h2>
+            <p class="docs-p">
+                <code class="docs-code">Core\CsrfGuard</code> — Protection automatique contre les attaques CSRF.
                 Le middleware <code>CsrfMiddleware</code> vérifie chaque requête <code>POST/PUT/PATCH/DELETE</code>.
             </p>
             <?php codeBlock('html', <<<'CODE'
@@ -601,10 +602,10 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── MIDDLEWARE ─────────────────── -->
-        <section id="middleware">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Middleware</h2>
-            <p class="text-gray-600 mb-4">
-                Créer une classe implémentant <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Middleware\MiddlewareInterface</code>.
+        <section id="middleware" class="docs-section">
+            <h2 class="docs-h2">Middleware</h2>
+            <p class="docs-p">
+                Créer une classe implémentant <code class="docs-code">Core\Middleware\MiddlewareInterface</code>.
             </p>
             <?php codeBlock('php', <<<'CODE'
 namespace App\Middleware;
@@ -644,10 +645,10 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── AUTH ─────────────────── -->
-        <section id="auth">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Auth &amp; Rôles</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Auth\Auth</code> —
+        <section id="auth" class="docs-section">
+            <h2 class="docs-h2">Auth &amp; Rôles</h2>
+            <p class="docs-p">
+                <code class="docs-code">Core\Auth\Auth</code> —
                 Service d'authentification par session avec gestion des rôles.
             </p>
 
@@ -667,7 +668,7 @@ $auth->is(Role::Admin);   // bool
 $auth->can('delete-user'); // bool (basé sur le rôle)
 CODE) ?>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Rôles disponibles</h3>
+            <h3 class="docs-h3">Rôles disponibles</h3>
             <?php codeBlock('php', <<<'CODE'
 use Core\Auth\Role;
 
@@ -676,51 +677,51 @@ Role::User   // 'user'  — droits standard
 Role::Guest  // 'guest' — non connecté
 CODE) ?>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Middlewares d'authentification</h3>
-            <div class="overflow-x-auto">
-                <table class="min-w-full text-sm border border-gray-200 rounded-xl overflow-hidden">
-                    <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+            <h3 class="docs-h3">Middlewares d'authentification</h3>
+            <div class="docs-table-wrap">
+                <table class="docs-table">
+                    <thead class="docs-thead">
                         <tr>
-                            <th class="px-4 py-2 text-left">Middleware</th>
-                            <th class="px-4 py-2 text-left">Effet</th>
+                            <th class="docs-th">Middleware</th>
+                            <th class="docs-th">Effet</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="docs-tbody">
                         <?php foreach ([
                             ['AuthMiddleware',  'Redirige vers /login si non connecté'],
                             ['AdminMiddleware', 'Redirige vers 403 si non admin'],
                             ['GuestMiddleware', 'Redirige vers / si déjà connecté'],
                         ] as [$m, $d]): ?>
                         <tr>
-                            <td class="px-4 py-2 font-mono text-indigo-600"><?= htmlspecialchars($m) ?></td>
-                            <td class="px-4 py-2 text-gray-600"><?= htmlspecialchars($d) ?></td>
+                            <td class="docs-td docs-td--mono docs-td--accent"><?= htmlspecialchars($m) ?></td>
+                            <td class="docs-td"><?= htmlspecialchars($d) ?></td>
                         </tr>
                         <?php endforeach ?>
                     </tbody>
                 </table>
             </div>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Flux d'inscription</h3>
-            <p class="text-gray-600 text-sm">
+            <h3 class="docs-h3">Flux d'inscription</h3>
+            <p class="docs-p docs-p--sm">
                 Après la création du <strong>premier compte</strong> (rôle <code>admin</code> automatique),
                 l’administrateur paramètre le mode d’enregistrement des utilisateurs suivants
                 via <code>AUTH_REGISTRATION</code> dans le <code>.env</code> :
             </p>
-            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mt-2">
-                <li><code class="bg-gray-100 px-1 rounded">direct</code> — accès immédiat après inscription</li>
-                <li><code class="bg-gray-100 px-1 rounded">confirm</code> — l'utilisateur doit confirmer son e-mail (mailer requis)</li>
+            <ul class="docs-list">
+                <li><code class="docs-code">direct</code> — accès immédiat après inscription</li>
+                <li><code class="docs-code">confirm</code> — l'utilisateur doit confirmer son e-mail (mailer requis)</li>
             </ul>
-            <p class="text-gray-500 text-sm mt-3">
-                Exemple : <code class="bg-gray-100 px-1 rounded">AUTH_REGISTRATION=direct</code>
-                (valeur par défaut). Voir aussi la section <a href="#env" class="text-indigo-600 hover:underline">.env &amp; Configuration</a>.
+            <p class="docs-muted">
+                Exemple : <code class="docs-code">AUTH_REGISTRATION=direct</code>
+                (valeur par défaut). Voir aussi la section <a href="#env" class="docs-link">.env &amp; Configuration</a>.
             </p>
         </section>
 
         <!-- ─────────────────── DAO ─────────────────── -->
-        <section id="dao">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">AbstractDao &amp; DAOs</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Database\AbstractDao</code> — Base pour tous les DAOs.
+        <section id="dao" class="docs-section">
+            <h2 class="docs-h2">AbstractDao &amp; DAOs</h2>
+            <p class="docs-p">
+                <code class="docs-code">Database\AbstractDao</code> — Base pour tous les DAOs.
                 Fournit les opérations CRUD et la pagination via PDO.
             </p>
             <?php codeBlock('php', <<<'CODE'
@@ -769,17 +770,17 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── MIGRATIONS ─────────────────── -->
-        <section id="migrations">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Migrations DB</h2>
-            <p class="text-gray-600 mb-4">
+        <section id="migrations" class="docs-section">
+            <h2 class="docs-h2">Migrations DB</h2>
+            <p class="docs-p">
                 Le système de migrations versionne le schéma de base de données via des fichiers PHP
-                dans <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">database/migrations/</code>.
+                dans <code class="docs-code">database/migrations/</code>.
                 La table <code>migrations</code> est créée automatiquement et est compatible <strong>SQLite</strong> et <strong>MySQL</strong>.
             </p>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Convention de nommage</h3>
-            <p class="text-sm text-gray-600 mb-3">
-                Chaque fichier suit le pattern <code class="bg-gray-100 px-1 rounded">YYYY_MM_DD_HHMMSS_nom_en_snake_case.php</code>
+            <h3 class="docs-h3">Convention de nommage</h3>
+            <p class="docs-p docs-p--sm">
+                Chaque fichier suit le pattern <code class="docs-code">YYYY_MM_DD_HHMMSS_nom_en_snake_case.php</code>
                 et définit une classe dont le nom est le <strong>StudlyCase du suffixe</strong>.
             </p>
             <?php codeBlock('text', <<<'CODE'
@@ -787,7 +788,7 @@ CODE) ?>
 2026_03_12_083000_add_slug_to_articles_table.php  →  class AddSlugToArticlesTable
 CODE) ?>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Commandes CLI</h3>
+            <h3 class="docs-h3">Commandes CLI</h3>
             <?php codeBlock('bash', <<<'CODE'
 # Générer un nouveau fichier de migration (stub automatique)
 php bin/console make:migration create_articles_table
@@ -802,7 +803,7 @@ php bin/console migrate:status
 php bin/console migrate:rollback
 CODE) ?>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Anatomie d'un fichier de migration</h3>
+            <h3 class="docs-h3">Anatomie d'un fichier de migration</h3>
             <?php codeBlock('php', <<<'CODE'
 <?php
 declare(strict_types=1);
@@ -846,7 +847,7 @@ class CreateArticlesTable extends Migration
 }
 CODE) ?>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Résultat de <code>migrate:status</code></h3>
+            <h3 class="docs-h3">Résultat de <code>migrate:status</code></h3>
             <?php codeBlock('text', <<<'CODE'
 +---------------------------------------------------+---------+-------+---------------------+
 | Migration                                         | Statut  | Batch | Exécutée le         |
@@ -856,32 +857,32 @@ CODE) ?>
 +---------------------------------------------------+---------+-------+---------------------+
 CODE) ?>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Statuts</h3>
-            <div class="overflow-x-auto">
-                <table class="min-w-full text-sm border border-gray-200 rounded-xl overflow-hidden">
-                    <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+            <h3 class="docs-h3">Statuts</h3>
+            <div class="docs-table-wrap">
+                <table class="docs-table">
+                    <thead class="docs-thead">
                         <tr>
-                            <th class="px-4 py-2 text-left">Statut</th>
-                            <th class="px-4 py-2 text-left">Signification</th>
+                            <th class="docs-th">Statut</th>
+                            <th class="docs-th">Signification</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="docs-tbody">
                         <?php foreach ([
-                            ['applied', 'text-green-600',  'Migration exécutée et enregistrée en base'],
-                            ['pending', 'text-yellow-600', 'Fichier présent, pas encore appliqué'],
-                            ['orphan',  'text-red-600',    'Enregistrement en base mais fichier supprimé'],
+                            ['applied', 'docs-status-applied',  'Migration exécutée et enregistrée en base'],
+                            ['pending', 'docs-status-pending', 'Fichier présent, pas encore appliqué'],
+                            ['orphan',  'docs-status-orphan',    'Enregistrement en base mais fichier supprimé'],
                         ] as [$s, $color, $d]): ?>
                         <tr>
-                            <td class="px-4 py-2 font-mono <?= $color ?> font-semibold"><?= htmlspecialchars($s) ?></td>
-                            <td class="px-4 py-2 text-gray-600"><?= htmlspecialchars($d) ?></td>
+                            <td class="docs-td docs-td--mono docs-td--status <?= $color ?>"><?= htmlspecialchars($s) ?></td>
+                            <td class="docs-td"><?= htmlspecialchars($d) ?></td>
                         </tr>
                         <?php endforeach ?>
                     </tbody>
                 </table>
             </div>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Système de batches</h3>
-            <p class="text-sm text-gray-600">
+            <h3 class="docs-h3">Système de batches</h3>
+            <p class="docs-p docs-p--sm">
                 Chaque exécution de <code>migrate</code> crée un nouveau <strong>batch</strong> numéroté.
                 <code>migrate:rollback</code> annule <em>toutes</em> les migrations du dernier batch en ordre inverse,
                 garantissant un retour propre même si plusieurs migrations ont été appliquées ensemble.
@@ -889,19 +890,19 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── SCAFFOLDING ─────────────────── -->
-        <section id="scaffolding">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Scaffolding — Générateur de code</h2>
-            <p class="text-gray-600 mb-4">
+        <section id="scaffolding" class="docs-section">
+            <h2 class="docs-h2">Scaffolding — Générateur de code</h2>
+            <p class="docs-p">
                 Le générateur crée automatiquement le squelette d'un module complet
                 (Modèle, DAO, Contrôleur, Migration) en une seule commande, avec un
                 <strong>mode interactif guidé</strong> ou un <strong>mode direct</strong>.
             </p>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Mode interactif <span class="text-xs font-normal text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full ml-1">recommandé</span></h3>
+            <h3 class="docs-h3">Mode interactif <span class="docs-badge docs-badge--accent">recommandé</span></h3>
             <?php codeBlock('bash', <<<'CODE'
 php bin/console make:module
 CODE) ?>
-            <p class="text-sm text-gray-600 mt-3 mb-3">Le prompt guide étape par étape :</p>
+            <p class="docs-p docs-p--sm">Le prompt guide étape par étape :</p>
             <?php codeBlock('text', <<<'CODE'
 ✦ Astral MVC — Générateur de module
 
@@ -929,7 +930,7 @@ CODE) ?>
   ✓ database/migrations/…_create_articles_table.php
 CODE) ?>
 
-            <h3 class="font-semibold text-gray-800 mt-6 mb-2">Mode direct</h3>
+            <h3 class="docs-h3">Mode direct</h3>
             <?php codeBlock('bash', <<<'CODE'
 # Module complet (web CRUD par défaut)
 php bin/console make:module Article
@@ -947,17 +948,17 @@ php bin/console make:controller Article --resource
 php bin/console make:controller Article --api
 CODE) ?>
 
-            <h3 class="font-semibold text-gray-800 mt-6 mb-3">Ce que génère chaque commande</h3>
-            <div class="overflow-x-auto">
-                <table class="min-w-full text-sm border border-gray-200 rounded-xl overflow-hidden">
-                    <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+            <h3 class="docs-h3">Ce que génère chaque commande</h3>
+            <div class="docs-table-wrap">
+                <table class="docs-table">
+                    <thead class="docs-thead">
                         <tr>
-                            <th class="px-4 py-2 text-left">Commande</th>
-                            <th class="px-4 py-2 text-left">Fichier généré</th>
-                            <th class="px-4 py-2 text-left">Description</th>
+                            <th class="docs-th">Commande</th>
+                            <th class="docs-th">Fichier généré</th>
+                            <th class="docs-th">Description</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="docs-tbody">
                         <?php foreach ([
                             ['make:model Article',                  'app/Models/Article.php',             'Modèle anémique avec propriétés typées'],
                             ['make:dao Article',                    'app/Dao/ArticleDao.php',              'DAO héritant d\'AbstractDao, table auto-déduite'],
@@ -967,16 +968,16 @@ CODE) ?>
                             ['make:module Article',                 'Les 4 fichiers ci-dessus',            'Module complet en une commande'],
                         ] as [$cmd, $file, $desc]): ?>
                         <tr>
-                            <td class="px-4 py-2 font-mono text-indigo-600 text-xs"><?= htmlspecialchars($cmd) ?></td>
-                            <td class="px-4 py-2 text-gray-500 text-xs"><?= htmlspecialchars($file) ?></td>
-                            <td class="px-4 py-2 text-gray-600 text-xs"><?= htmlspecialchars($desc) ?></td>
+                            <td class="docs-td docs-td--mono docs-td--accent docs-td--xs"><?= htmlspecialchars($cmd) ?></td>
+                            <td class="docs-td docs-td--muted docs-td--xs"><?= htmlspecialchars($file) ?></td>
+                            <td class="docs-td docs-td--xs"><?= htmlspecialchars($desc) ?></td>
                         </tr>
                         <?php endforeach ?>
                     </tbody>
                 </table>
             </div>
 
-            <h3 class="font-semibold text-gray-800 mt-6 mb-2">Après la génération — étapes manuelles</h3>
+            <h3 class="docs-h3">Après la génération — étapes manuelles</h3>
             <?php codeBlock('bash', <<<'CODE'
 # 1. Appliquer la migration
 php bin/console migrate
@@ -1006,30 +1007,30 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── EVENTS & LISTENERS ─────────────────── -->
-        <section id="events">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Events &amp; Listeners</h2>
-            <p class="text-gray-600 mb-4">
+        <section id="events" class="docs-section">
+            <h2 class="docs-h2">Events &amp; Listeners</h2>
+            <p class="docs-p">
                 Le système d'événements découple les <strong>effets de bord</strong> (emails, logs, notifications)
-                des contrôleurs. <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Events\EventDispatcher</code>
+                des contrôleurs. <code class="docs-code">Core\Events\EventDispatcher</code>
                 est synchrone, sans dépendance externe, et s'intègre au Container DI.
             </p>
 
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-2">Interfaces</h3>
-            <div class="overflow-x-auto mb-4">
-                <table class="min-w-full text-sm border border-gray-200 rounded-xl overflow-hidden">
-                    <thead class="bg-gray-50 text-gray-700"><tr>
-                        <th class="px-4 py-2 text-left font-semibold">Interface</th>
-                        <th class="px-4 py-2 text-left font-semibold">Rôle</th>
+            <h3 class="docs-h3">Interfaces</h3>
+            <div class="docs-table-wrap">
+                <table class="docs-table">
+                    <thead class="docs-thead"><tr>
+                        <th class="docs-th">Interface</th>
+                        <th class="docs-th">Rôle</th>
                     </tr></thead>
-                    <tbody class="divide-y divide-gray-100">
-                        <tr><td class="px-4 py-2"><code>EventInterface</code></td><td class="px-4 py-2">Marqueur commun à tous les événements</td></tr>
-                        <tr class="bg-gray-50"><td class="px-4 py-2"><code>ListenerInterface</code></td><td class="px-4 py-2">Contrat <code>handle(EventInterface): void</code></td></tr>
-                        <tr><td class="px-4 py-2"><code>SubscriberInterface</code></td><td class="px-4 py-2">Regroupe plusieurs listeners dans une seule classe</td></tr>
+                    <tbody class="docs-tbody">
+                        <tr><td class="docs-td"><code>EventInterface</code></td><td class="docs-td">Marqueur commun à tous les événements</td></tr>
+                        <tr class="docs-tr docs-tr--alt"><td class="docs-td"><code>ListenerInterface</code></td><td class="docs-td">Contrat <code>handle(EventInterface): void</code></td></tr>
+                        <tr><td class="docs-td"><code>SubscriberInterface</code></td><td class="docs-td">Regroupe plusieurs listeners dans une seule classe</td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-2">Créer un événement</h3>
+            <h3 class="docs-h3">Créer un événement</h3>
             <?php codeBlock('PHP', <<<'CODE'
 // app/Events/OrderPlaced.php
 final class OrderPlaced implements EventInterface
@@ -1041,7 +1042,7 @@ final class OrderPlaced implements EventInterface
 }
 CODE) ?>
 
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-2">Créer un listener</h3>
+            <h3 class="docs-h3">Créer un listener</h3>
             <?php codeBlock('PHP', <<<'CODE'
 // app/Listeners/SendOrderConfirmation.php
 final class SendOrderConfirmation implements ListenerInterface
@@ -1056,7 +1057,7 @@ final class SendOrderConfirmation implements ListenerInterface
 }
 CODE) ?>
 
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-2">Enregistrer &amp; dispatcher</h3>
+            <h3 class="docs-h3">Enregistrer &amp; dispatcher</h3>
             <?php codeBlock('PHP', <<<'CODE'
 // Dans AppServiceProvider::register()
 $dispatcher->listen(OrderPlaced::class, SendOrderConfirmation::class);
@@ -1068,7 +1069,7 @@ $dispatcher->listen(OrderPlaced::class, fn(OrderPlaced $e) => logger()->info('co
 $this->dispatcher->dispatch(new OrderPlaced($order, $user));
 CODE) ?>
 
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-2">Subscriber (regroupement)</h3>
+            <h3 class="docs-h3">Subscriber (regroupement)</h3>
             <?php codeBlock('PHP', <<<'CODE'
 final class ShopSubscriber implements SubscriberInterface
 {
@@ -1083,22 +1084,22 @@ final class ShopSubscriber implements SubscriberInterface
 $dispatcher->subscribe(ShopSubscriber::class);
 CODE) ?>
 
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-2">Événements fournis</h3>
-            <div class="overflow-x-auto mb-4">
-                <table class="min-w-full text-sm border border-gray-200 rounded-xl overflow-hidden">
-                    <thead class="bg-gray-50 text-gray-700"><tr>
-                        <th class="px-4 py-2 text-left font-semibold">Événement</th>
-                        <th class="px-4 py-2 text-left font-semibold">Déclenché par</th>
-                        <th class="px-4 py-2 text-left font-semibold">Listeners actifs</th>
+            <h3 class="docs-h3">Événements fournis</h3>
+            <div class="docs-table-wrap">
+                <table class="docs-table">
+                    <thead class="docs-thead"><tr>
+                        <th class="docs-th">Événement</th>
+                        <th class="docs-th">Déclenché par</th>
+                        <th class="docs-th">Listeners actifs</th>
                     </tr></thead>
-                    <tbody class="divide-y divide-gray-100">
-                        <tr><td class="px-4 py-2"><code>UserRegistered</code></td><td class="px-4 py-2"><code>AuthController::register()</code></td><td class="px-4 py-2"><code>SendWelcomeEmail</code>, <code>LogUserActivity</code></td></tr>
-                        <tr class="bg-gray-50"><td class="px-4 py-2"><code>UserLoggedIn</code></td><td class="px-4 py-2"><code>AuthController::login()</code></td><td class="px-4 py-2"><code>LogUserActivity</code></td></tr>
+                    <tbody class="docs-tbody">
+                        <tr><td class="docs-td"><code>UserRegistered</code></td><td class="docs-td"><code>AuthController::register()</code></td><td class="docs-td"><code>SendWelcomeEmail</code>, <code>LogUserActivity</code></td></tr>
+                        <tr class="docs-tr docs-tr--alt"><td class="docs-td"><code>UserLoggedIn</code></td><td class="docs-td"><code>AuthController::login()</code></td><td class="docs-td"><code>LogUserActivity</code></td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mt-4 text-sm text-blue-800">
+            <div class="docs-callout docs-callout-info">
                 <strong>Bonne pratique :</strong> les listeners ne doivent jamais bloquer l'utilisateur.
                 Encapsulez les opérations risquées (email, I/O) dans un <code>try/catch</code> et
                 loguez l'erreur plutôt que de la propager.
@@ -1106,10 +1107,10 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── MAILER ─────────────────── -->
-        <section id="mailer">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Mailer</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Mailer\Mailer</code> — Envoi d'e-mails via PHPMailer (SMTP) ou <code>mail()</code> natif.
+        <section id="mailer" class="docs-section">
+            <h2 class="docs-h2">Mailer</h2>
+            <p class="docs-p">
+                <code class="docs-code">Core\Mailer\Mailer</code> — Envoi d'e-mails via PHPMailer (SMTP) ou <code>mail()</code> natif.
             </p>
             <?php codeBlock('php', <<<'CODE'
 // Injecter Mailer via le constructeur
@@ -1134,7 +1135,7 @@ final class NotifController extends AbstractController
     }
 }
 CODE) ?>
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Configuration .env</h3>
+            <h3 class="docs-h3">Configuration .env</h3>
             <?php codeBlock('env', <<<'CODE'
 MAIL_DRIVER=smtp
 MAIL_HOST=smtp.mailtrap.io
@@ -1148,10 +1149,10 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── LOGGER ─────────────────── -->
-        <section id="logger">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Logger</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Logger</code> — Logger fichier par jour dans <code>storage/logs/</code>.
+        <section id="logger" class="docs-section">
+            <h2 class="docs-h2">Logger</h2>
+            <p class="docs-p">
+                <code class="docs-code">Core\Logger</code> — Logger fichier par jour dans <code>storage/logs/</code>.
             </p>
             <?php codeBlock('php', <<<'CODE'
 $logger->debug('Détail technique', ['query' => $sql]);
@@ -1165,60 +1166,60 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── DEBUG & ERREURS ─────────────────── -->
-        <section id="errors">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Debug &amp; erreurs</h2>
-            <p class="text-gray-600 mb-4">
-                Depuis la <strong>v1.1.3</strong>, le core inclut <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\ErrorHandler</code>
+        <section id="errors" class="docs-section">
+            <h2 class="docs-h2">Debug &amp; erreurs</h2>
+            <p class="docs-p">
+                Depuis la <strong>v1.1.3</strong>, le core inclut <code class="docs-code">Core\ErrorHandler</code>
                 et les helpers <code>dump()</code> / <code>dd()</code> — zéro dépendance, activés automatiquement.
             </p>
-            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Inspecter une variable</h3>
+            <h3 class="docs-h3">Inspecter une variable</h3>
             <?php codeBlock('php', <<<'CODE'
 dump($user, $request->body);  // affiche et continue
 dd($payload);                 // affiche et stoppe (Dump and Die)
 CODE) ?>
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Comportement des erreurs</h3>
-            <div class="overflow-x-auto rounded-xl border border-gray-100 shadow-sm text-sm">
-                <table class="min-w-full">
-                    <thead class="bg-gray-50 text-left text-gray-600">
+            <h3 class="docs-h3">Comportement des erreurs</h3>
+            <div class="docs-table-wrap docs-table-wrap--card">
+                <table class="docs-table">
+                    <thead class="docs-thead">
                         <tr>
-                            <th class="px-4 py-2 font-semibold">Situation</th>
-                            <th class="px-4 py-2 font-semibold">HTML</th>
-                            <th class="px-4 py-2 font-semibold">API <code>/api/*</code></th>
+                            <th class="docs-th">Situation</th>
+                            <th class="docs-th">HTML</th>
+                            <th class="docs-th">API <code>/api/*</code></th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100 bg-white text-gray-600">
+                    <tbody class="docs-tbody">
                         <tr>
-                            <td class="px-4 py-2 font-mono text-xs">NotFoundException</td>
-                            <td class="px-4 py-2">404</td>
-                            <td class="px-4 py-2">JSON 404</td>
+                            <td class="docs-td docs-td--mono docs-td--xs">NotFoundException</td>
+                            <td class="docs-td">404</td>
+                            <td class="docs-td">JSON 404</td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2 font-mono text-xs">Authorization / Csrf</td>
-                            <td class="px-4 py-2">403</td>
-                            <td class="px-4 py-2">JSON 403</td>
+                            <td class="docs-td docs-td--mono docs-td--xs">Authorization / Csrf</td>
+                            <td class="docs-td">403</td>
+                            <td class="docs-td">JSON 403</td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-2 font-mono text-xs">Autre Throwable / fatal</td>
-                            <td class="px-4 py-2">500 (+ log)</td>
-                            <td class="px-4 py-2">JSON 500 (+ log)</td>
+                            <td class="docs-td docs-td--mono docs-td--xs">Autre Throwable / fatal</td>
+                            <td class="docs-td">500 (+ log)</td>
+                            <td class="docs-td">JSON 500 (+ log)</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <p class="text-gray-500 text-sm mt-4">
-                Avec <code class="bg-gray-100 px-1 rounded">APP_DEBUG=true</code>, la page 500 affiche classe, message, fichier et stack trace.
+            <p class="docs-muted">
+                Avec <code class="docs-code">APP_DEBUG=true</code>, la page 500 affiche classe, message, fichier et stack trace.
                 En production (<code>APP_DEBUG=false</code>), message générique uniquement.
             </p>
-            <p class="text-gray-500 text-xs mt-2">
+            <p class="docs-muted docs-muted--xs">
                 Prérequis PHP : <strong>8.3 → 8.5</strong>.
             </p>
         </section>
 
         <!-- ─────────────────── CACHE ─────────────────── -->
-        <section id="cache">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Cache fichier</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Cache</code> — Cache clé/valeur en fichier avec TTL.
+        <section id="cache" class="docs-section">
+            <h2 class="docs-h2">Cache fichier</h2>
+            <p class="docs-p">
+                <code class="docs-code">Core\Cache</code> — Cache clé/valeur en fichier avec TTL.
                 Stockage dans <code>storage/cache/</code>.
             </p>
             <?php codeBlock('php', <<<'CODE'
@@ -1239,13 +1240,13 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── CONSOLE ─────────────────── -->
-        <section id="console">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Console CLI</h2>
-            <p class="text-gray-600 mb-4">
-                <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\Console\Console</code> — Mini-console extensible avec helpers ANSI colorés.
+        <section id="console" class="docs-section">
+            <h2 class="docs-h2">Console CLI</h2>
+            <p class="docs-p">
+                <code class="docs-code">Core\Console\Console</code> — Mini-console extensible avec helpers ANSI colorés.
             </p>
 
-            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Commandes intégrées</h3>
+            <h3 class="docs-h3">Commandes intégrées</h3>
             <?php codeBlock('bash', <<<'CODE'
 # Lister toutes les commandes
 php bin/console list
@@ -1269,7 +1270,7 @@ php bin/console migrate:rollback
 php bin/console cache:clear
 CODE) ?>
 
-            <h3 class="font-semibold text-gray-800 mt-5 mb-2">Créer une commande applicative</h3>
+            <h3 class="docs-h3">Créer une commande applicative</h3>
             <?php codeBlock('php', <<<'CODE'
 // app/Console/Commands/SeedUsersCommand.php
 namespace App\Console\Commands;
@@ -1298,11 +1299,11 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── PROVIDERS ─────────────────── -->
-        <section id="providers">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Service Providers</h2>
-            <p class="text-gray-600 mb-4">
+        <section id="providers" class="docs-section">
+            <h2 class="docs-h2">Service Providers</h2>
+            <p class="docs-p">
                 Les bindings du conteneur sont organisés en <em>Service Providers</em>
-                qui implémentent <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">Core\ServiceProviderInterface</code>.
+                qui implémentent <code class="docs-code">Core\ServiceProviderInterface</code>.
             </p>
             <?php codeBlock('php', <<<'CODE'
 // config/dependencies.php  — liste ordonnée des providers
@@ -1332,8 +1333,8 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── ENV ─────────────────── -->
-        <section id="env">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">.env &amp; Configuration</h2>
+        <section id="env" class="docs-section">
+            <h2 class="docs-h2">.env &amp; Configuration</h2>
             <?php codeBlock('env', <<<'CODE'
 # Application
 APP_NAME="Mon Application"
@@ -1366,60 +1367,60 @@ MAIL_DRIVER=mail           # mail | smtp
 MAIL_FROM=noreply@localhost
 MAIL_FROM_NAME="Astral MVC"
 CODE) ?>
-            <p class="text-gray-500 text-sm mt-3">
+            <p class="docs-muted">
                 Ne jamais committer le fichier <code>.env</code>. Utiliser <code>.env.example</code> comme modèle.
             </p>
         </section>
 
         <!-- ─────────────────── ADMIN ─────────────────── -->
-        <section id="admin">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Admin — Gestion des rôles</h2>
-            <p class="text-gray-500 text-sm mb-6">
+        <section id="admin" class="docs-section">
+            <h2 class="docs-h2">Admin — Gestion des rôles</h2>
+            <p class="docs-muted">
                 Interface d'administration dédiée à la gestion des rôles utilisateurs,
                 accessible uniquement aux administrateurs. Toutes les routes <code>/admin/*</code>
                 sont protégées par <code>AdminMiddleware</code>.
             </p>
 
             <!-- Routes -->
-            <h3 class="text-lg font-semibold text-gray-800 mb-3">Routes disponibles</h3>
-            <div class="overflow-x-auto mb-6">
-                <table class="min-w-full text-sm border border-gray-200 rounded-xl overflow-hidden">
-                    <thead class="bg-gray-50 text-gray-600 text-xs uppercase">
+            <h3 class="docs-h3">Routes disponibles</h3>
+            <div class="docs-table-wrap">
+                <table class="docs-table">
+                    <thead class="docs-thead">
                         <tr>
-                            <th class="px-4 py-2 text-left">Méthode</th>
-                            <th class="px-4 py-2 text-left">URI</th>
-                            <th class="px-4 py-2 text-left">Action</th>
-                            <th class="px-4 py-2 text-left">Middleware</th>
+                            <th class="docs-th">Méthode</th>
+                            <th class="docs-th">URI</th>
+                            <th class="docs-th">Action</th>
+                            <th class="docs-th">Middleware</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
-                        <tr><td class="px-4 py-2 font-mono text-indigo-600">GET</td><td class="px-4 py-2 font-mono">/admin/users</td><td class="px-4 py-2">Tableau de bord des rôles</td><td class="px-4 py-2 text-gray-500">AdminMiddleware</td></tr>
-                        <tr><td class="px-4 py-2 font-mono text-amber-600">POST</td><td class="px-4 py-2 font-mono">/admin/users/:id/role</td><td class="px-4 py-2">Changer le rôle d'un utilisateur</td><td class="px-4 py-2 text-gray-500">AdminMiddleware</td></tr>
+                    <tbody class="docs-tbody">
+                        <tr><td class="docs-td docs-td--mono docs-td--accent">GET</td><td class="docs-td docs-td--mono">/admin/users</td><td class="docs-td">Tableau de bord des rôles</td><td class="docs-td docs-td--muted">AdminMiddleware</td></tr>
+                        <tr><td class="docs-td docs-td--mono docs-td--warn">POST</td><td class="docs-td docs-td--mono">/admin/users/:id/role</td><td class="docs-td">Changer le rôle d'un utilisateur</td><td class="docs-td docs-td--muted">AdminMiddleware</td></tr>
                     </tbody>
                 </table>
             </div>
 
             <!-- Sécurité -->
-            <h3 class="text-lg font-semibold text-gray-800 mb-3">Règles de sécurité</h3>
-            <ul class="space-y-2 mb-6">
+            <h3 class="docs-h3">Règles de sécurité</h3>
+            <ul class="docs-list docs-list--plain">
                 <?php foreach ([
                     ['🚫', 'Auto-modification', "Un administrateur ne peut pas modifier son propre rôle."],
                     ['🛡️', 'Dernier admin', "Le dernier administrateur ne peut pas être rétrogradé (protection anti-lockout)."],
                     ['✔️', 'Rôles valides', "Seuls les rôles définis dans <code>Role::all()</code> sont acceptés (<code>admin</code>, <code>user</code>)."],
                 ] as [$icon, $title, $desc]): ?>
-                <li class="flex items-start gap-3 bg-gray-50 rounded-xl px-4 py-3">
-                    <span class="text-lg"><?= $icon ?></span>
+                <li class="docs-feature">
+                    <span class="docs-feature-icon"><?= $icon ?></span>
                     <div>
-                        <p class="font-semibold text-gray-800 text-sm"><?= $title ?></p>
-                        <p class="text-xs text-gray-500 mt-0.5"><?= $desc ?></p>
+                        <p class="docs-h4"><?= $title ?></p>
+                        <p class="docs-muted docs-muted--xs"><?= $desc ?></p>
                     </div>
                 </li>
                 <?php endforeach ?>
             </ul>
 
             <!-- Événement -->
-            <h3 class="text-lg font-semibold text-gray-800 mb-3">Événement <code>RoleChanged</code></h3>
-            <p class="text-gray-500 text-sm mb-3">
+            <h3 class="docs-h3">Événement <code>RoleChanged</code></h3>
+            <p class="docs-muted">
                 Dispatché automatiquement après chaque changement de rôle.
                 Écoutez-le pour journaliser, notifier ou déclencher d'autres effets de bord.
             </p>
@@ -1445,8 +1446,8 @@ $dispatcher->listen(RoleChanged::class, function (RoleChanged $event): void {
 CODE) ?>
 
             <!-- Navigation -->
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-3">Navigation</h3>
-            <p class="text-gray-500 text-sm">
+            <h3 class="docs-h3">Navigation</h3>
+            <p class="docs-muted">
                 Un lien <strong>Admin</strong> apparaît automatiquement dans la barre de navigation
                 pour les utilisateurs ayant le rôle <code>admin</code>. Il pointe vers
                 <code>/admin/users</code> et affiche une icône bouclier.
@@ -1454,35 +1455,35 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── RELATIONS ─────────────────── -->
-        <section id="relations">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Relations entre entités — ORM léger</h2>
-            <p class="text-gray-500 text-sm mb-6">
+        <section id="relations" class="docs-section">
+            <h2 class="docs-h2">Relations entre entités — ORM léger</h2>
+            <p class="docs-muted">
                 Astral propose deux helpers dans <code>AbstractDao</code> pour gérer les relations <strong>has-many</strong>
                 (1→N) et <strong>belongs-to</strong> (N→1) sans aucune magie : pas de lazy-loading,
                 pas de proxy, des appels toujours explicites.
             </p>
 
             <!-- Philosophie -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <div class="docs-grid">
                 <?php foreach ([
                     ['✅', 'Explicite', 'Les relations sont des appels de méthodes visibles dans le DAO. Aucune requête cachée.'],
                     ['✅', 'Testable', 'Pas de magie → les DAOs sont facilement mockables dans les tests.'],
                     ['✅', 'Minimaliste', 'Deux helpers suffisent : hasMany() et belongsTo().'],
                     ['❌', 'Pas de lazy-loading', 'Accéder à $article->category ne déclenche jamais de requête automatique.'],
                 ] as [$icon, $title, $desc]): ?>
-                <div class="flex items-start gap-3 bg-gray-50 rounded-xl px-4 py-3">
-                    <span class="text-base"><?= $icon ?></span>
+                <div class="docs-feature">
+                    <span class="docs-feature-icon"><?= $icon ?></span>
                     <div>
-                        <p class="font-semibold text-gray-800 text-sm"><?= $title ?></p>
-                        <p class="text-xs text-gray-500 mt-0.5"><?= $desc ?></p>
+                        <p class="docs-h4"><?= $title ?></p>
+                        <p class="docs-muted docs-muted--xs"><?= $desc ?></p>
                     </div>
                 </div>
                 <?php endforeach ?>
             </div>
 
             <!-- hasMany -->
-            <h3 class="text-lg font-semibold text-gray-800 mb-3"><code>hasMany()</code> — relation 1→N</h3>
-            <p class="text-gray-500 text-sm mb-3">
+            <h3 class="docs-h3"><code>hasMany()</code> — relation 1→N</h3>
+            <p class="docs-muted">
                 Charge toutes les entités liées par une clé étrangère. Exemple : tous les articles d'une catégorie.
             </p>
             <?php codeBlock('php', <<<'CODE'
@@ -1502,8 +1503,8 @@ public function articlesOf(int $categoryId): array
 CODE) ?>
 
             <!-- belongsTo -->
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-3"><code>belongsTo()</code> — relation N→1</h3>
-            <p class="text-gray-500 text-sm mb-3">
+            <h3 class="docs-h3"><code>belongsTo()</code> — relation N→1</h3>
+            <p class="docs-muted">
                 Charge l'entité parente par sa clé primaire. Exemple : la catégorie d'un article.
                 Retourne <code>null</code> si la clé étrangère est <code>0</code> ou absente.
             </p>
@@ -1520,8 +1521,8 @@ public function categoryOf(Article $article): ?Category
 CODE) ?>
 
             <!-- Chargement combiné -->
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-3">Chargement combiné — <code>findWith*()</code></h3>
-            <p class="text-gray-500 text-sm mb-3">
+            <h3 class="docs-h3">Chargement combiné — <code>findWith*()</code></h3>
+            <p class="docs-muted">
                 Convention : proposer une méthode <code>findWithRelation()</code> dans le DAO pour charger l'entité
                 et ses données liées en un seul appel (pratique pour les contrôleurs).
             </p>
@@ -1542,26 +1543,26 @@ if ($result !== null) {
 CODE) ?>
 
             <!-- Convention -->
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-3">Conventions</h3>
-            <div class="overflow-x-auto">
-                <table class="min-w-full text-sm border border-gray-200 rounded-xl overflow-hidden">
-                    <thead class="bg-gray-50 text-gray-600 text-xs uppercase">
+            <h3 class="docs-h3">Conventions</h3>
+            <div class="docs-table-wrap">
+                <table class="docs-table">
+                    <thead class="docs-thead">
                         <tr>
-                            <th class="px-4 py-2 text-left">Convention</th>
-                            <th class="px-4 py-2 text-left">Exemple</th>
+                            <th class="docs-th">Convention</th>
+                            <th class="docs-th">Exemple</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
-                        <tr><td class="px-4 py-2">Méthode de relation : <code>&lt;entité&gt;Of($parent)</code></td><td class="px-4 py-2 text-gray-500"><code>articlesOf($categoryId)</code>, <code>categoryOf($article)</code></td></tr>
-                        <tr><td class="px-4 py-2">Chargement combiné : <code>findWith&lt;Relation&gt;()</code></td><td class="px-4 py-2 text-gray-500"><code>findWithArticles()</code>, <code>findWithCategory()</code></td></tr>
-                        <tr><td class="px-4 py-2">FK nulle → <code>null</code>, jamais d'exception</td><td class="px-4 py-2 text-gray-500"><code>category_id = 0</code> retourne <code>null</code></td></tr>
-                        <tr><td class="px-4 py-2">Relations toujours via le DAO, jamais via le modèle</td><td class="px-4 py-2 text-gray-500">Pas de <code>$article->getCategory()</code></td></tr>
+                    <tbody class="docs-tbody">
+                        <tr><td class="docs-td">Méthode de relation : <code>&lt;entité&gt;Of($parent)</code></td><td class="docs-td docs-td--muted"><code>articlesOf($categoryId)</code>, <code>categoryOf($article)</code></td></tr>
+                        <tr><td class="docs-td">Chargement combiné : <code>findWith&lt;Relation&gt;()</code></td><td class="docs-td docs-td--muted"><code>findWithArticles()</code>, <code>findWithCategory()</code></td></tr>
+                        <tr><td class="docs-td">FK nulle → <code>null</code>, jamais d'exception</td><td class="docs-td docs-td--muted"><code>category_id = 0</code> retourne <code>null</code></td></tr>
+                        <tr><td class="docs-td">Relations toujours via le DAO, jamais via le modèle</td><td class="docs-td docs-td--muted">Pas de <code>$article->getCategory()</code></td></tr>
                     </tbody>
                 </table>
             </div>
 
             <!-- Migrations -->
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-3">Migrations fournies</h3>
+            <h3 class="docs-h3">Migrations fournies</h3>
             <?php codeBlock('bash', <<<'CODE'
 php bin/console migrate
 # ✔ create_categories_table  (id, name, slug, created_at)
@@ -1570,17 +1571,17 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── API REST ─────────────────── -->
-        <section id="api">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">API REST JSON</h2>
-            <p class="text-gray-500 text-sm mb-6">
+        <section id="api" class="docs-section">
+            <h2 class="docs-h2">API REST JSON</h2>
+            <p class="docs-muted">
                 Astral fournit une couche API complète avec un <strong>format de réponse uniforme</strong>,
                 une authentification par <strong>Bearer Token</strong> et la gestion <strong>CORS</strong>.
                 Les routes <code>/api/v1/*</code> sont prêtes à l'emploi.
             </p>
 
             <!-- Format -->
-            <h3 class="text-lg font-semibold text-gray-800 mb-3">Format de réponse uniforme</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <h3 class="docs-h3">Format de réponse uniforme</h3>
+            <div class="docs-grid">
                 <?php foreach ([
                     ['200 — Succès',          '{ "data": { "id": 1, "title": "..." } }'],
                     ['201 — Créé',            '{ "data": { "id": 5, "title": "..." } }'],
@@ -1591,25 +1592,25 @@ CODE) ?>
                     ['404 — Introuvable',     '{ "error": { "code": "NOT_FOUND", "message": "..." } }'],
                     ['500 — Serveur',         '{ "error": { "code": "SERVER_ERROR", "message": "..." } }'],
                 ] as [$label, $body]): ?>
-                <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                    <p class="text-xs font-semibold text-indigo-600 mb-1"><?= $label ?></p>
-                    <code class="text-xs text-gray-600"><?= htmlspecialchars($body) ?></code>
+                <div class="docs-feature docs-feature--bordered">
+                    <p class="docs-feature-label"><?= $label ?></p>
+                    <code class="docs-muted docs-muted--xs"><?= htmlspecialchars($body) ?></code>
                 </div>
                 <?php endforeach ?>
             </div>
 
             <!-- Routes -->
-            <h3 class="text-lg font-semibold text-gray-800 mb-3">Routes disponibles <code class="text-sm">/api/v1/*</code></h3>
-            <div class="overflow-x-auto mb-6">
-                <table class="min-w-full text-sm border border-gray-200 rounded-xl overflow-hidden">
-                    <thead class="bg-gray-50 text-gray-600 text-xs uppercase">
+            <h3 class="docs-h3">Routes disponibles <code class="docs-feature-icon">/api/v1/*</code></h3>
+            <div class="docs-table-wrap">
+                <table class="docs-table">
+                    <thead class="docs-thead">
                         <tr>
-                            <th class="px-4 py-2 text-left">Méthode</th>
-                            <th class="px-4 py-2 text-left">URI</th>
-                            <th class="px-4 py-2 text-left">Action</th>
+                            <th class="docs-th">Méthode</th>
+                            <th class="docs-th">URI</th>
+                            <th class="docs-th">Action</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="docs-tbody">
                         <?php foreach ([
                             ['GET',    '/api/v1/articles',        'Liste paginée (?page=N&status=published)'],
                             ['GET',    '/api/v1/articles/:id',    'Détail + catégorie (belongs-to)'],
@@ -1619,12 +1620,12 @@ CODE) ?>
                             ['GET',    '/api/v1/categories',      'Liste toutes les catégories'],
                             ['GET',    '/api/v1/categories/:id',  'Détail (?with_articles=1&status=published)'],
                         ] as [$m, $uri, $desc]):
-                            $colors = ['GET' => 'text-indigo-600', 'POST' => 'text-green-600', 'PUT' => 'text-amber-600', 'DELETE' => 'text-red-500'];
+                            $colors = ['GET' => 'docs-method-get', 'POST' => 'docs-method-post', 'PUT' => 'docs-method-put', 'DELETE' => 'docs-method-delete'];
                         ?>
                         <tr>
-                            <td class="px-4 py-2 font-mono font-semibold <?= $colors[$m] ?? '' ?>"><?= $m ?></td>
-                            <td class="px-4 py-2 font-mono text-gray-700 text-xs"><?= $uri ?></td>
-                            <td class="px-4 py-2 text-gray-500 text-xs"><?= $desc ?></td>
+                            <td class="docs-td docs-td--mono docs-td--status <?= $colors[$m] ?? '' ?>"><?= $m ?></td>
+                            <td class="docs-td docs-td--mono docs-td--xs"><?= $uri ?></td>
+                            <td class="docs-td docs-td--muted docs-td--xs"><?= $desc ?></td>
                         </tr>
                         <?php endforeach ?>
                     </tbody>
@@ -1632,7 +1633,7 @@ CODE) ?>
             </div>
 
             <!-- Config -->
-            <h3 class="text-lg font-semibold text-gray-800 mb-3">Configuration</h3>
+            <h3 class="docs-h3">Configuration</h3>
             <?php codeBlock('ini', <<<'CODE'
 # .env
 API_KEY=change-me-generate-a-secure-key
@@ -1641,7 +1642,7 @@ API_KEY=change-me-generate-a-secure-key
 CODE) ?>
 
             <!-- Exemple -->
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-3">Appel depuis un client</h3>
+            <h3 class="docs-h3">Appel depuis un client</h3>
             <?php codeBlock('bash', <<<'CODE'
 # Lister les articles
 curl -H "Authorization: Bearer <api_key>" \
@@ -1660,7 +1661,7 @@ curl -H "Authorization: Bearer <api_key>" \
 CODE) ?>
 
             <!-- Créer un contrôleur API -->
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-3">Créer un contrôleur API</h3>
+            <h3 class="docs-h3">Créer un contrôleur API</h3>
             <?php codeBlock('php', <<<'CODE'
 // app/Controllers/Api/PostApiController.php
 final class PostApiController extends AbstractApiController
@@ -1716,33 +1717,33 @@ final class PostApiController extends AbstractApiController
 CODE) ?>
 
             <!-- Middlewares -->
-            <h3 class="text-lg font-semibold text-gray-800 mt-6 mb-3">Middlewares</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-gray-50 rounded-xl px-4 py-3 border border-gray-100">
-                    <p class="font-semibold text-gray-800 text-sm"><code>CorsMiddleware</code></p>
-                    <p class="text-xs text-gray-500 mt-1">Ajoute les en-têtes <code>Access-Control-*</code> et gère les requêtes <code>OPTIONS</code> preflight (204).</p>
+            <h3 class="docs-h3">Middlewares</h3>
+            <div class="docs-grid">
+                <div class="docs-feature docs-feature--bordered">
+                    <p class="docs-h4"><code>CorsMiddleware</code></p>
+                    <p class="docs-muted docs-muted--xs">Ajoute les en-têtes <code>Access-Control-*</code> et gère les requêtes <code>OPTIONS</code> preflight (204).</p>
                 </div>
-                <div class="bg-gray-50 rounded-xl px-4 py-3 border border-gray-100">
-                    <p class="font-semibold text-gray-800 text-sm"><code>BearerTokenMiddleware</code></p>
-                    <p class="text-xs text-gray-500 mt-1">Vérifie l'en-tête <code>Authorization: Bearer &lt;token&gt;</code> contre <code>API_KEY</code> dans <code>.env</code>. Retourne 401 si absent ou invalide.</p>
+                <div class="docs-feature docs-feature--bordered">
+                    <p class="docs-h4"><code>BearerTokenMiddleware</code></p>
+                    <p class="docs-muted docs-muted--xs">Vérifie l'en-tête <code>Authorization: Bearer &lt;token&gt;</code> contre <code>API_KEY</code> dans <code>.env</code>. Retourne 401 si absent ou invalide.</p>
                 </div>
             </div>
         </section>
 
         <!-- ─────────────────── NEW MODULE ─────────────────── -->
-        <section id="new-module">
-            <h2 class="text-2xl font-bold text-gray-900 mb-4">Créer un nouveau module</h2>
-            <p class="text-gray-600 mb-6">
+        <section id="new-module" class="docs-section">
+            <h2 class="docs-h2">Créer un nouveau module</h2>
+            <p class="docs-p">
                 Exemple complet : module <strong>Article</strong> (liste, détail, création, suppression).
             </p>
 
-            <div class="space-y-6">
+            <div class="docs-stack docs-stack--lg">
 
                 <!-- Étape 1 -->
-                <div class="flex gap-4">
-                    <div class="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-sm">1</div>
-                    <div class="flex-1">
-                        <h3 class="font-semibold text-gray-800 mb-2">Migration — <code>database/migrations/</code></h3>
+                <div class="docs-step">
+                    <div class="docs-step-num">1</div>
+                    <div class="docs-step-body">
+                        <h3 class="docs-h3">Migration — <code>database/migrations/</code></h3>
                         <?php codeBlock('bash', <<<'CODE'
 php bin/console make:migration create_articles_table
 # Génère : database/migrations/2026_03_11_100000_create_articles_table.php
@@ -1753,10 +1754,10 @@ CODE) ?>
                 </div>
 
                 <!-- Étape 2 -->
-                <div class="flex gap-4">
-                    <div class="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
-                    <div class="flex-1">
-                        <h3 class="font-semibold text-gray-800 mb-2">Modèle — <code>app/Models/Article.php</code></h3>
+                <div class="docs-step">
+                    <div class="docs-step-num">2</div>
+                    <div class="docs-step-body">
+                        <h3 class="docs-h3">Modèle — <code>app/Models/Article.php</code></h3>
                         <?php codeBlock('php', <<<'CODE'
 namespace App\Models;
 
@@ -1773,10 +1774,10 @@ CODE) ?>
                 </div>
 
                 <!-- Étape 3 -->
-                <div class="flex gap-4">
-                    <div class="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-sm">3</div>
-                    <div class="flex-1">
-                        <h3 class="font-semibold text-gray-800 mb-2">DAO — <code>app/Dao/ArticleDao.php</code></h3>
+                <div class="docs-step">
+                    <div class="docs-step-num">3</div>
+                    <div class="docs-step-body">
+                        <h3 class="docs-h3">DAO — <code>app/Dao/ArticleDao.php</code></h3>
                         <?php codeBlock('php', <<<'CODE'
 namespace App\Dao;
 
@@ -1802,10 +1803,10 @@ CODE) ?>
                 </div>
 
                 <!-- Étape 4 -->
-                <div class="flex gap-4">
-                    <div class="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-sm">4</div>
-                    <div class="flex-1">
-                        <h3 class="font-semibold text-gray-800 mb-2">Contrôleur — <code>app/Controllers/ArticleController.php</code></h3>
+                <div class="docs-step">
+                    <div class="docs-step-num">4</div>
+                    <div class="docs-step-body">
+                        <h3 class="docs-h3">Contrôleur — <code>app/Controllers/ArticleController.php</code></h3>
                         <?php codeBlock('php', <<<'CODE'
 namespace App\Controllers;
 
@@ -1872,10 +1873,10 @@ CODE) ?>
                 </div>
 
                 <!-- Étape 5 -->
-                <div class="flex gap-4">
-                    <div class="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-sm">5</div>
-                    <div class="flex-1">
-                        <h3 class="font-semibold text-gray-800 mb-2">Enregistrer dans <code>app/Providers/AppServiceProvider.php</code></h3>
+                <div class="docs-step">
+                    <div class="docs-step-num">5</div>
+                    <div class="docs-step-body">
+                        <h3 class="docs-h3">Enregistrer dans <code>app/Providers/AppServiceProvider.php</code></h3>
                         <?php codeBlock('php', <<<'CODE'
 // Dans AppServiceProvider::register()
 $container->singleton(ArticleDao::class, fn(Container $c) => new ArticleDao(
@@ -1893,10 +1894,10 @@ CODE) ?>
                 </div>
 
                 <!-- Étape 6 -->
-                <div class="flex gap-4">
-                    <div class="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-sm">6</div>
-                    <div class="flex-1">
-                        <h3 class="font-semibold text-gray-800 mb-2">Déclarer les routes dans <code>config/routes.php</code></h3>
+                <div class="docs-step">
+                    <div class="docs-step-num">6</div>
+                    <div class="docs-step-body">
+                        <h3 class="docs-h3">Déclarer les routes dans <code>config/routes.php</code></h3>
                         <?php codeBlock('php', <<<'CODE'
 $router->group('', function (Router $r): void {
     $r->get('/articles',             ArticleController::class, 'index');
@@ -1910,11 +1911,11 @@ CODE) ?>
                 </div>
 
                 <!-- Étape 7 -->
-                <div class="flex gap-4">
-                    <div class="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold text-sm">7</div>
-                    <div class="flex-1">
-                        <h3 class="font-semibold text-gray-800 mb-2">Créer les vues dans <code>views/article/</code></h3>
-                        <p class="text-sm text-gray-600">
+                <div class="docs-step">
+                    <div class="docs-step-num">7</div>
+                    <div class="docs-step-body">
+                        <h3 class="docs-h3">Créer les vues dans <code>views/article/</code></h3>
+                        <p class="docs-p docs-p--sm">
                             <code>index.php</code>, <code>create.php</code>, <code>show.php</code>, <code>edit.php</code> — même pattern que les vues <code>user/</code> existantes.
                             Toujours utiliser <code>htmlspecialchars(…, ENT_QUOTES, 'UTF-8')</code> et <code>&lt;?= $csrf-&gt;field() ?&gt;</code> dans les formulaires POST.
                         </p>
@@ -1925,17 +1926,17 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── FROM SCRATCH ─────────────────── -->
-        <section id="from-scratch">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Démarrer un projet from scratch</h2>
-            <p class="text-gray-500 text-sm mb-6">
+        <section id="from-scratch" class="docs-section">
+            <h2 class="docs-h2">Démarrer un projet from scratch</h2>
+            <p class="docs-muted">
                 Astral MVC est livré avec un module d'exemple complet (<strong>Article / Category</strong>)
                 qui démontre les relations ORM, l'API REST JSON et les migrations.
                 Pour repartir d'une base vierge, suivez les étapes ci-dessous.
             </p>
 
             <!-- Alerte -->
-            <div class="mb-6 flex items-start gap-3 bg-indigo-50 border border-indigo-100 text-indigo-800 text-sm rounded-xl px-4 py-3">
-                <svg class="w-4 h-4 shrink-0 mt-0.5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <div class="docs-callout docs-callout-accent">
+                <svg class="docs-callout-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
                 <span>
@@ -1946,7 +1947,7 @@ CODE) ?>
             </div>
 
             <!-- Étapes -->
-            <div class="space-y-4">
+            <div class="docs-stack">
 
                 <?php foreach ([
                     ['1', 'Supprimer les modèles d\'exemple', [
@@ -1966,15 +1967,15 @@ CODE) ?>
                         'database/migrations/2026_03_11_000003_create_articles_table.php',
                     ]],
                 ] as [$num, $title, $files]): ?>
-                <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-bold shrink-0"><?= $num ?></span>
-                        <h3 class="font-semibold text-gray-800 text-sm"><?= htmlspecialchars($title) ?></h3>
+                <div class="docs-card">
+                    <div class="docs-step-head">
+                        <span class="docs-step-num docs-step-num--sm"><?= $num ?></span>
+                        <h3 class="docs-h4"><?= htmlspecialchars($title) ?></h3>
                     </div>
-                    <ul class="space-y-1">
+                    <ul class="docs-list docs-list--plain">
                         <?php foreach ($files as $f): ?>
-                        <li class="flex items-center gap-2 text-xs text-gray-500">
-                            <svg class="w-3.5 h-3.5 text-red-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <li class="docs-meta-row">
+                            <svg class="docs-callout-icon docs-callout-icon--danger" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
                             </svg>
                             <code><?= htmlspecialchars($f) ?></code>
@@ -1985,12 +1986,12 @@ CODE) ?>
                 <?php endforeach ?>
 
                 <!-- Étape 5 — AppServiceProvider -->
-                <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-bold shrink-0">5</span>
-                        <h3 class="font-semibold text-gray-800 text-sm">Nettoyer <code>app/Providers/AppServiceProvider.php</code></h3>
+                <div class="docs-card">
+                    <div class="docs-step-head">
+                        <span class="docs-step-num docs-step-num--sm">5</span>
+                        <h3 class="docs-h4">Nettoyer <code>app/Providers/AppServiceProvider.php</code></h3>
                     </div>
-                    <p class="text-xs text-gray-500 mb-2">Retirez les imports et bindings liés à Article / Category :</p>
+                    <p class="docs-muted docs-muted--xs">Retirez les imports et bindings liés à Article / Category :</p>
                     <?php codeBlock('php', <<<'CODE'
 // Imports à supprimer
 use App\Controllers\Api\ArticleApiController;
@@ -2007,12 +2008,12 @@ CODE) ?>
                 </div>
 
                 <!-- Étape 6 — routes.php -->
-                <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-bold shrink-0">6</span>
-                        <h3 class="font-semibold text-gray-800 text-sm">Nettoyer <code>config/routes.php</code></h3>
+                <div class="docs-card">
+                    <div class="docs-step-head">
+                        <span class="docs-step-num docs-step-num--sm">6</span>
+                        <h3 class="docs-h4">Nettoyer <code>config/routes.php</code></h3>
                     </div>
-                    <p class="text-xs text-gray-500 mb-2">Retirez les imports et le groupe de routes <code>/api/v1</code> :</p>
+                    <p class="docs-muted docs-muted--xs">Retirez les imports et le groupe de routes <code>/api/v1</code> :</p>
                     <?php codeBlock('php', <<<'CODE'
 // Imports à supprimer
 use App\Controllers\Api\ArticleApiController;
@@ -2030,7 +2031,7 @@ CODE) ?>
             </div><!-- /steps -->
 
             <!-- Récapitulatif -->
-            <div class="mt-6 bg-green-50 border border-green-100 rounded-xl p-4 text-sm text-green-800">
+            <div class="docs-callout docs-callout-success">
                 <strong>Résultat :</strong> votre application ne contient plus que le système d'auth
                 (<code>User</code>, <code>AuthController</code>, <code>UserController</code>),
                 les providers, et toute la couche framework dans <code>src/Core/</code>.
@@ -2040,141 +2041,141 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── ÉCOSYSTÈME COMPOSER ─────────────────── -->
-        <section id="ecosystem">
-            <h2 class="text-2xl font-bold text-gray-900 mb-4">Apps / Core / Composants</h2>
-            <p class="text-gray-600 text-sm mb-4">
+        <section id="ecosystem" class="docs-section">
+            <h2 class="docs-h2">Apps / Core / Composants</h2>
+            <p class="docs-p docs-p--sm">
                 Orientation produit :
                 les <strong>applications</strong> s’installent via <code>composer create-project</code>,
                 les <strong>composants</strong> via <code>composer require</code>,
-                la fondation partagée est <code class="bg-gray-100 px-1 rounded text-xs">astral-php/astral-core</code> <strong>^2.1</strong>
-                (<a href="https://github.com/astral-php/astral-core" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>).
+                la fondation partagée est <code class="docs-code docs-code--xs">astral-php/astral-core</code> <strong>^2.1</strong>
+                (<a href="https://github.com/astral-php/astral-core" class="docs-link" target="_blank" rel="noopener">GitHub</a>).
             </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6 text-sm">
-                <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-4">
-                    <p class="font-semibold text-indigo-800 mb-1">Applications</p>
-                    <p class="text-xs text-indigo-700"><code>create-project</code> — <code>astral</code> (hub/doc) ; <strong>starter</strong> ; <strong>blog</strong> ; <strong>forum</strong> ; <strong>shop</strong> ; <strong>forge</strong> (@dev)</p>
+            <div class="docs-grid docs-grid--3">
+                <div class="docs-card docs-card--accent">
+                    <p class="docs-card-title docs-card-title--accent">Applications</p>
+                    <p class="docs-card-body docs-card-body--accent"><code>create-project</code> — <code>astral</code> (hub/doc) ; <strong>starter</strong> ; <strong>blog</strong> ; <strong>forum</strong> ; <strong>shop</strong> ; <strong>forge</strong> 1.0</p>
                 </div>
-                <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-4">
-                    <p class="font-semibold text-emerald-800 mb-1">Core</p>
-                    <p class="text-xs text-emerald-700"><code>astral-core</code> <strong>^2.1</strong> —
-                        <a href="https://github.com/astral-php/astral-core" class="underline hover:text-emerald-900" target="_blank" rel="noopener">astral-php/astral-core</a></p>
+                <div class="docs-card docs-card--ok">
+                    <p class="docs-card-title docs-card-title--ok">Core</p>
+                    <p class="docs-card-body docs-card-body--ok"><code>astral-core</code> <strong>^2.1</strong> —
+                        <a href="https://github.com/astral-php/astral-core" class="docs-link docs-link--soft" target="_blank" rel="noopener">astral-php/astral-core</a></p>
                 </div>
-                <div class="rounded-xl border border-amber-100 bg-amber-50/50 p-4">
-                    <p class="font-semibold text-amber-800 mb-1">Composants</p>
-                    <p class="text-xs text-amber-700"><code>composer require</code> — form, vite, template, utilities, auth-extra…</p>
+                <div class="docs-card docs-card--warn">
+                    <p class="docs-card-title docs-card-title--warn">Composants</p>
+                    <p class="docs-card-body docs-card-body--warn"><code>composer require</code> — form, vite, template, utilities, auth-extra…</p>
                 </div>
             </div>
-            <p class="text-gray-600 text-sm mb-4">
+            <p class="docs-p docs-p--sm">
                 Organisation
-                <a href="https://github.com/astral-php" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">astral-php</a>
+                <a href="https://github.com/astral-php" class="docs-link" target="_blank" rel="noopener">astral-php</a>
                 ·
-                <a href="https://packagist.org/packages/astral-php/" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a>.
+                <a href="https://packagist.org/packages/astral-php/" class="docs-link" target="_blank" rel="noopener">Packagist</a>.
             </p>
-            <h3 class="font-semibold text-gray-800 mb-2">Composants optionnels</h3>
-            <div class="overflow-x-auto rounded-xl border border-gray-100 shadow-sm">
-                <table class="min-w-full text-sm">
-                    <thead class="bg-gray-50 text-left text-gray-600">
+            <h3 class="docs-h3">Composants optionnels</h3>
+            <div class="docs-table-wrap docs-table-wrap--card">
+                <table class="docs-table">
+                    <thead class="docs-thead">
                         <tr>
-                            <th class="px-4 py-3 font-semibold">Package</th>
-                            <th class="px-4 py-3 font-semibold">Rôle</th>
-                            <th class="px-4 py-3 font-semibold">Packagist</th>
+                            <th class="docs-th">Package</th>
+                            <th class="docs-th">Rôle</th>
+                            <th class="docs-th">Packagist</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100 bg-white">
-                        <tr class="bg-emerald-50/40">
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-core</td>
-                            <td class="px-4 py-3 text-gray-600">Moteur (HTTP, DI, router, auth, DAO, vues, CLI) — fondation <strong>^2.1</strong> (PHP 8.3+, Role enum).</td>
-                            <td class="px-4 py-3">
-                                <a href="https://github.com/astral-php/astral-core" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>
+                    <tbody class="docs-tbody">
+                        <tr class="docs-tr docs-tr--core">
+                            <td class="docs-td docs-td--mono">astral-php/astral-core</td>
+                            <td class="docs-td">Moteur (HTTP, DI, router, auth, DAO, vues, CLI) — fondation <strong>^2.1</strong> (PHP 8.3+, Role enum).</td>
+                            <td class="docs-td">
+                                <a href="https://github.com/astral-php/astral-core" class="docs-link" target="_blank" rel="noopener">GitHub</a>
                                 ·
-                                <a href="https://packagist.org/packages/astral-php/astral-core" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a>
+                                <a href="https://packagist.org/packages/astral-php/astral-core" class="docs-link" target="_blank" rel="noopener">Packagist</a>
                             </td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-form</td>
-                            <td class="px-4 py-3 text-gray-600"><code>FormBuilder</code>, ServiceProvider, variable <code>$form</code> dans les vues, erreurs <code>Validator</code>.</td>
-                            <td class="px-4 py-3"><a href="https://packagist.org/packages/astral-php/astral-form" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a></td>
+                            <td class="docs-td docs-td--mono">astral-php/astral-form</td>
+                            <td class="docs-td"><code>FormBuilder</code>, ServiceProvider, variable <code>$form</code> dans les vues, erreurs <code>Validator</code>.</td>
+                            <td class="docs-td"><a href="https://packagist.org/packages/astral-php/astral-form" class="docs-link" target="_blank" rel="noopener">Packagist</a></td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-vite</td>
-                            <td class="px-4 py-3 text-gray-600">Vite + Tailwind, <code>$vite-&gt;tags()</code> dans le layout, stubs d’intégration.</td>
-                            <td class="px-4 py-3"><a href="https://packagist.org/packages/astral-php/astral-vite" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a></td>
+                            <td class="docs-td docs-td--mono">astral-php/astral-vite</td>
+                            <td class="docs-td">Vite + Tailwind, <code>$vite-&gt;tags()</code> dans le layout, stubs d’intégration.</td>
+                            <td class="docs-td"><a href="https://packagist.org/packages/astral-php/astral-vite" class="docs-link" target="_blank" rel="noopener">Packagist</a></td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-utilities</td>
-                            <td class="px-4 py-3 text-gray-600">Helpers <code>Str</code> / <code>Date</code> / <code>Arr</code> (zéro dépendance).</td>
-                            <td class="px-4 py-3"><a href="https://packagist.org/packages/astral-php/astral-utilities" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a></td>
+                            <td class="docs-td docs-td--mono">astral-php/astral-utilities</td>
+                            <td class="docs-td">Helpers <code>Str</code> / <code>Date</code> / <code>Arr</code> (zéro dépendance).</td>
+                            <td class="docs-td"><a href="https://packagist.org/packages/astral-php/astral-utilities" class="docs-link" target="_blank" rel="noopener">Packagist</a></td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-template</td>
-                            <td class="px-4 py-3 text-gray-600">Layouts Tailwind admin / marketing + partials UI (alert, table, breadcrumb…).</td>
-                            <td class="px-4 py-3"><a href="https://packagist.org/packages/astral-php/astral-template" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a></td>
+                            <td class="docs-td docs-td--mono">astral-php/astral-template</td>
+                            <td class="docs-td">Layouts Tailwind admin / marketing + partials UI (alert, table, breadcrumb…).</td>
+                            <td class="docs-td"><a href="https://packagist.org/packages/astral-php/astral-template" class="docs-link" target="_blank" rel="noopener">Packagist</a></td>
                         </tr>
                         <tr>
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-auth-extra</td>
-                            <td class="px-4 py-3 text-gray-600">Throttling login, remember-me, journal des tentatives (fichier + DB optionnelle).</td>
-                            <td class="px-4 py-3"><a href="https://packagist.org/packages/astral-php/astral-auth-extra" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a></td>
+                            <td class="docs-td docs-td--mono">astral-php/astral-auth-extra</td>
+                            <td class="docs-td">Throttling login, remember-me, journal des tentatives (fichier + DB optionnelle).</td>
+                            <td class="docs-td"><a href="https://packagist.org/packages/astral-php/astral-auth-extra" class="docs-link" target="_blank" rel="noopener">Packagist</a></td>
                         </tr>
-                        <tr class="bg-emerald-50/50">
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-starter</td>
-                            <td class="px-4 py-3 text-gray-600">
+                        <tr class="docs-tr docs-tr--app">
+                            <td class="docs-td docs-td--mono">astral-php/astral-starter</td>
+                            <td class="docs-td">
                                 <strong>Application</strong> base vierge — auth, admin, UI nova-green.
-                                Voir <a href="#astral-starter" class="text-indigo-600 hover:underline">section dédiée</a>.
+                                Voir <a href="#astral-starter" class="docs-link">section dédiée</a>.
                             </td>
-                            <td class="px-4 py-3 text-emerald-700 text-xs font-medium">2.1.2</td>
+                            <td class="docs-td docs-td--ok docs-td--xs">2.1.2</td>
                         </tr>
-                        <tr class="bg-emerald-50/50">
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-blog</td>
-                            <td class="px-4 py-3 text-gray-600">
+                        <tr class="docs-tr docs-tr--app">
+                            <td class="docs-td docs-td--mono">astral-php/astral-blog</td>
+                            <td class="docs-td">
                                 <strong>Application</strong> blog — UI nova-orange.
-                                Voir <a href="#astral-blog" class="text-indigo-600 hover:underline">section dédiée</a>.
+                                Voir <a href="#astral-blog" class="docs-link">section dédiée</a>.
                             </td>
-                            <td class="px-4 py-3 text-emerald-700 text-xs font-medium">2.0.2</td>
+                            <td class="docs-td docs-td--ok docs-td--xs">2.0.2</td>
                         </tr>
-                        <tr class="bg-emerald-50/50">
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-forum</td>
-                            <td class="px-4 py-3 text-gray-600">
+                        <tr class="docs-tr docs-tr--app">
+                            <td class="docs-td docs-td--mono">astral-php/astral-forum</td>
+                            <td class="docs-td">
                                 <strong>Application</strong> forum communauté — UI nova-maroon.
-                                Voir <a href="#astral-forum" class="text-indigo-600 hover:underline">section dédiée</a>.
+                                Voir <a href="#astral-forum" class="docs-link">section dédiée</a>.
                             </td>
-                            <td class="px-4 py-3 text-emerald-700 text-xs font-medium">1.0.0</td>
+                            <td class="docs-td docs-td--ok docs-td--xs">1.0.0</td>
                         </tr>
-                        <tr class="bg-emerald-50/50">
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-shop</td>
-                            <td class="px-4 py-3 text-gray-600">
+                        <tr class="docs-tr docs-tr--app">
+                            <td class="docs-td docs-td--mono">astral-php/astral-shop</td>
+                            <td class="docs-td">
                                 <strong>Application</strong> boutique — UI nova-blue.
-                                Voir <a href="#astral-shop" class="text-indigo-600 hover:underline">section dédiée</a>.
+                                Voir <a href="#astral-shop" class="docs-link">section dédiée</a>.
                             </td>
-                            <td class="px-4 py-3 text-emerald-700 text-xs font-medium">2.0.2</td>
+                            <td class="docs-td docs-td--ok docs-td--xs">2.0.2</td>
                         </tr>
-                        <tr class="bg-amber-50/50">
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-forge</td>
-                            <td class="px-4 py-3 text-gray-600">
-                                <strong>Générateur / atelier</strong> — préversion <strong>@dev</strong>, UI nova-red.
-                                Voir <a href="#astral-forge" class="text-indigo-600 hover:underline">section dédiée</a>.
+                        <tr class="docs-tr docs-tr--app">
+                            <td class="docs-td docs-td--mono">astral-php/astral-forge</td>
+                            <td class="docs-td">
+                                <strong>Générateur / atelier</strong> — stable <strong>1.0.0</strong>, UI nova-red.
+                                Voir <a href="#astral-forge" class="docs-link">section dédiée</a>.
                             </td>
-                            <td class="px-4 py-3 text-amber-700 text-xs font-medium">0.5.0</td>
+                            <td class="docs-td docs-td--ok docs-td--xs">1.0.0</td>
                         </tr>
-                        <tr class="bg-emerald-50/50">
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-extend-orm</td>
-                            <td class="px-4 py-3 text-gray-600">Modèles enrichis (fillable, casts, accessors, relations) — Packagist.</td>
-                            <td class="px-4 py-3 text-emerald-700 text-xs font-medium">0.1.1</td>
+                        <tr class="docs-tr docs-tr--app">
+                            <td class="docs-td docs-td--mono">astral-php/astral-extend-orm</td>
+                            <td class="docs-td">Modèles enrichis (fillable, casts, accessors, relations) — Packagist.</td>
+                            <td class="docs-td docs-td--ok docs-td--xs">0.1.1</td>
                         </tr>
-                        <tr class="bg-emerald-50/50">
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-payment</td>
-                            <td class="px-4 py-3 text-gray-600">Stripe checkout / webhooks — Packagist.</td>
-                            <td class="px-4 py-3 text-emerald-700 text-xs font-medium">0.1.2</td>
+                        <tr class="docs-tr docs-tr--app">
+                            <td class="docs-td docs-td--mono">astral-php/astral-payment</td>
+                            <td class="docs-td">Stripe checkout / webhooks — Packagist.</td>
+                            <td class="docs-td docs-td--ok docs-td--xs">0.1.2</td>
                         </tr>
-                        <tr class="bg-emerald-50/50">
-                            <td class="px-4 py-3 font-mono text-xs">astral-php/astral-debug</td>
-                            <td class="px-4 py-3 text-gray-600">Debug bar (Collector, middleware) — Packagist.</td>
-                            <td class="px-4 py-3 text-emerald-700 text-xs font-medium">0.1.0</td>
+                        <tr class="docs-tr docs-tr--app">
+                            <td class="docs-td docs-td--mono">astral-php/astral-debug</td>
+                            <td class="docs-td">Debug bar (Collector, middleware) — Packagist.</td>
+                            <td class="docs-td docs-td--ok docs-td--xs">0.1.0</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <p class="text-gray-500 text-xs mt-4">
-                Installation : <code class="bg-gray-100 px-1 rounded">composer require astral-php/astral-form</code>
+            <p class="docs-muted docs-muted--xs">
+                Installation : <code class="docs-code">composer require astral-php/astral-form</code>
                 (idem pour <code>astral-vite</code>, <code>astral-utilities</code>, <code>astral-template</code>, <code>astral-auth-extra</code>,
                 <code>astral-extend-orm</code>, <code>astral-payment</code>, <code>astral-debug</code>),
                 puis enregistrement du <code>ServiceProvider</code> dans <code>config/dependencies.php</code>.
@@ -2183,163 +2184,163 @@ CODE) ?>
         </section>
 
         <!-- ─────────────────── ASTRAL-STARTER ─────────────────── -->
-        <section id="astral-starter">
-            <h2 class="text-2xl font-bold text-gray-900 mb-4">astral-starter <span class="text-sm font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full align-middle">2.1.2</span></h2>
-            <p class="text-gray-600 text-sm mb-4">
+        <section id="astral-starter" class="docs-section">
+            <h2 class="docs-h2">astral-starter <span class="docs-badge docs-badge--green">2.1.2</span></h2>
+            <p class="docs-p docs-p--sm">
                 Application <strong>from scratch</strong> : base vierge (PHP 8.3+, <code>astral-core:^2.1</code>, UI <strong>nova-green</strong>).
                 Installation :
-                <code class="bg-gray-100 px-1 rounded text-xs">composer create-project astral-php/astral-starter:^2.1 mon-app</code>
+                <code class="docs-code docs-code--xs">composer create-project astral-php/astral-starter:^2.1 mon-app</code>
                 ·
-                <a href="https://packagist.org/packages/astral-php/astral-starter" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a>
+                <a href="https://packagist.org/packages/astral-php/astral-starter" class="docs-link" target="_blank" rel="noopener">Packagist</a>
                 ·
-                <a href="https://github.com/astral-php/astral-starter" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>.
+                <a href="https://github.com/astral-php/astral-starter" class="docs-link" target="_blank" rel="noopener">GitHub</a>.
             </p>
-            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Périmètre</h3>
-            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-4">
+            <h3 class="docs-h3">Périmètre</h3>
+            <ul class="docs-list">
                 <li>Auth : login / register / logout (premier compte = admin)</li>
                 <li>Admin : gestion des utilisateurs / rôles (Role enum)</li>
                 <li>Layout nova-green + page d’accueil</li>
-                <li><strong>Sans</strong> métier blog/shop/forum — socle pour apps custom ou <a href="#astral-forge" class="text-indigo-600 hover:underline">Forge</a> (recettes blank)</li>
+                <li><strong>Sans</strong> métier blog/shop/forum — socle pour apps custom ou <a href="#astral-forge" class="docs-link">Forge</a> (recettes blank)</li>
             </ul>
-            <p class="text-gray-500 text-xs">
-                Socle de <a href="#astral-blog" class="text-indigo-600 hover:underline">astral-blog</a>,
-                <a href="#astral-forum" class="text-indigo-600 hover:underline">astral-forum</a>,
-                <a href="#astral-shop" class="text-indigo-600 hover:underline">astral-shop</a>.
+            <p class="docs-muted docs-muted--xs">
+                Socle de <a href="#astral-blog" class="docs-link">astral-blog</a>,
+                <a href="#astral-forum" class="docs-link">astral-forum</a>,
+                <a href="#astral-shop" class="docs-link">astral-shop</a>.
             </p>
         </section>
 
         <!-- ─────────────────── ASTRAL-BLOG ─────────────────── -->
-        <section id="astral-blog">
-            <h2 class="text-2xl font-bold text-gray-900 mb-4">astral-blog <span class="text-sm font-medium text-orange-700 bg-orange-50 px-2 py-0.5 rounded-full align-middle">2.0.2</span></h2>
-            <p class="text-gray-600 text-sm mb-4">
+        <section id="astral-blog" class="docs-section">
+            <h2 class="docs-h2">astral-blog <span class="docs-badge docs-badge--orange">2.0.2</span></h2>
+            <p class="docs-p docs-p--sm">
                 Application blog complète (<code>create-project</code>), UI <strong>nova-orange</strong>, core ^2.1.
                 Installation :
-                <code class="bg-gray-100 px-1 rounded text-xs">composer create-project astral-php/astral-blog:^2.0 mon-blog</code>
+                <code class="docs-code docs-code--xs">composer create-project astral-php/astral-blog:^2.0 mon-blog</code>
                 ·
-                <a href="https://packagist.org/packages/astral-php/astral-blog" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a>
+                <a href="https://packagist.org/packages/astral-php/astral-blog" class="docs-link" target="_blank" rel="noopener">Packagist</a>
                 ·
-                <a href="https://github.com/astral-php/astral-blog" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>.
+                <a href="https://github.com/astral-php/astral-blog" class="docs-link" target="_blank" rel="noopener">GitHub</a>.
             </p>
-            <p class="text-amber-800 text-xs mb-4 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
+            <p class="docs-callout docs-callout-warn">
                 App <strong>prête à l’emploi</strong> : évoluer le métier se fait dans le code du projet.
                 Ne pas confondre avec la recette Forge <code>blog-lite</code> (scaffold génératif).
             </p>
 
-            <h3 class="font-semibold text-gray-800 mt-6 mb-2">Fonctionnalités</h3>
-            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-4">
+            <h3 class="docs-h3">Fonctionnalités</h3>
+            <ul class="docs-list">
                 <li>Auth + admin utilisateurs (hérités du starter)</li>
                 <li>Posts, catégories, tags, commentaires (modération)</li>
                 <li>Front <code>/blog</code> + admin CRUD</li>
             </ul>
 
-            <h3 class="font-semibold text-gray-800 mt-6 mb-2">Démarrage</h3>
-            <pre class="bg-gray-900 text-green-400 text-xs rounded-xl p-4 overflow-x-auto mb-3"><code>composer create-project astral-php/astral-blog:^2.0 mon-blog
+            <h3 class="docs-h3">Démarrage</h3>
+            <pre class="docs-pre"><code>composer create-project astral-php/astral-blog:^2.0 mon-blog
 cd mon-blog
 cp .env.example .env
 php bin/console migrate
 composer run serve</code></pre>
-            <p class="text-gray-500 text-xs">
-                Voir aussi <a href="#auth" class="text-indigo-600 hover:underline">Auth &amp; Rôles</a>.
+            <p class="docs-muted docs-muted--xs">
+                Voir aussi <a href="#auth" class="docs-link">Auth &amp; Rôles</a>.
             </p>
         </section>
 
         <!-- ─────────────────── ASTRAL-FORUM ─────────────────── -->
-        <section id="astral-forum">
-            <h2 class="text-2xl font-bold text-gray-900 mb-4">astral-forum <span class="text-sm font-medium text-rose-800 bg-rose-50 px-2 py-0.5 rounded-full align-middle">1.0.0</span></h2>
-            <p class="text-gray-600 text-sm mb-4">
+        <section id="astral-forum" class="docs-section">
+            <h2 class="docs-h2">astral-forum <span class="docs-badge docs-badge--rose">1.0.0</span></h2>
+            <p class="docs-p docs-p--sm">
                 Forum communauté (<code>create-project</code>), UI <strong>nova-maroon</strong>, core ^2.1 — jalon <strong>1.0.0</strong> stable.
                 Installation :
-                <code class="bg-gray-100 px-1 rounded text-xs">composer create-project astral-php/astral-forum:^1.0 mon-forum</code>
+                <code class="docs-code docs-code--xs">composer create-project astral-php/astral-forum:^1.0 mon-forum</code>
                 ·
-                <a href="https://packagist.org/packages/astral-php/astral-forum" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a>
+                <a href="https://packagist.org/packages/astral-php/astral-forum" class="docs-link" target="_blank" rel="noopener">Packagist</a>
                 ·
-                <a href="https://github.com/astral-php/astral-forum" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>.
+                <a href="https://github.com/astral-php/astral-forum" class="docs-link" target="_blank" rel="noopener">GitHub</a>.
             </p>
-            <p class="text-amber-800 text-xs mb-4 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
+            <p class="docs-callout docs-callout-warn">
                 App <strong>prête à l’emploi</strong> (pas d’ajout de modules via Forge atelier).
             </p>
-            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Fonctionnalités (1.0)</h3>
-            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-4">
+            <h3 class="docs-h3">Fonctionnalités (1.0)</h3>
+            <ul class="docs-list">
                 <li>Forums, sujets, messages · recherche · notifications</li>
                 <li>Rôles communauté · FAQ rédacteur · setup initial</li>
                 <li>UI Nova Maroon Light</li>
             </ul>
-            <pre class="bg-gray-900 text-green-400 text-xs rounded-xl p-4 overflow-x-auto mb-3"><code>composer create-project astral-php/astral-forum:^1.0 mon-forum
+            <pre class="docs-pre"><code>composer create-project astral-php/astral-forum:^1.0 mon-forum
 cd mon-forum
 cp .env.example .env
 php bin/console migrate</code></pre>
         </section>
 
         <!-- ─────────────────── ASTRAL-SHOP ─────────────────── -->
-        <section id="astral-shop">
-            <h2 class="text-2xl font-bold text-gray-900 mb-4">astral-shop <span class="text-sm font-medium text-blue-800 bg-blue-50 px-2 py-0.5 rounded-full align-middle">2.0.2</span></h2>
-            <p class="text-gray-600 text-sm mb-4">
+        <section id="astral-shop" class="docs-section">
+            <h2 class="docs-h2">astral-shop <span class="docs-badge docs-badge--blue">2.0.2</span></h2>
+            <p class="docs-p docs-p--sm">
                 Boutique e-commerce (<code>create-project</code>), UI <strong>nova-blue</strong> (premier thème Nova des apps), core ^2.1.
                 Installation :
-                <code class="bg-gray-100 px-1 rounded text-xs">composer create-project astral-php/astral-shop:^2.0 ma_boutique</code>
+                <code class="docs-code docs-code--xs">composer create-project astral-php/astral-shop:^2.0 ma_boutique</code>
                 ·
-                <a href="https://packagist.org/packages/astral-php/astral-shop" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a>
+                <a href="https://packagist.org/packages/astral-php/astral-shop" class="docs-link" target="_blank" rel="noopener">Packagist</a>
                 ·
-                <a href="https://github.com/astral-php/astral-shop" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>.
+                <a href="https://github.com/astral-php/astral-shop" class="docs-link" target="_blank" rel="noopener">GitHub</a>.
             </p>
-            <p class="text-amber-800 text-xs mb-4 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
+            <p class="docs-callout docs-callout-warn">
                 App <strong>prête à l’emploi</strong> — catalogue, panier, paiements ; pas d’extension modules via Forge.
             </p>
-            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Fonctionnalités</h3>
-            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-4">
+            <h3 class="docs-h3">Fonctionnalités</h3>
+            <ul class="docs-list">
                 <li>Catalogue, stock, panier · worker / cache</li>
                 <li>Paiements (Stripe / PayPal) · shipping (Colissimo / Mondial Relay…)</li>
             </ul>
-            <pre class="bg-gray-900 text-green-400 text-xs rounded-xl p-4 overflow-x-auto mb-3"><code>composer create-project astral-php/astral-shop:^2.0 ma_boutique
+            <pre class="docs-pre"><code>composer create-project astral-php/astral-shop:^2.0 ma_boutique
 cd ma_boutique
 cp .env.example .env
 php bin/console migrate</code></pre>
         </section>
 
         <!-- ─────────────────── ASTRAL-FORGE ─────────────────── -->
-        <section id="astral-forge">
-            <h2 class="text-2xl font-bold text-gray-900 mb-4">astral-forge <span class="text-sm font-medium text-red-800 bg-red-50 px-2 py-0.5 rounded-full align-middle">0.5.0 @dev</span></h2>
-            <p class="text-gray-600 text-sm mb-4">
-                Générateur et <strong>atelier</strong> Astral (UI <strong>nova-red</strong>) — préversion <strong>@dev</strong> jusqu’à 1.0.0.
+        <section id="astral-forge" class="docs-section">
+            <h2 class="docs-h2">astral-forge <span class="docs-badge docs-badge--done">1.0.0 stable</span></h2>
+            <p class="docs-p docs-p--sm">
+                Générateur et <strong>atelier</strong> Astral (UI <strong>nova-red</strong>) — contrat <strong>stable</strong>.
                 Installation :
-                <code class="bg-gray-100 px-1 rounded text-xs">composer create-project astral-php/astral-forge:^0.5 astral-forge</code>
+                <code class="docs-code docs-code--xs">composer create-project astral-php/astral-forge:^1.0 astral-forge</code>
                 ·
-                <a href="https://packagist.org/packages/astral-php/astral-forge" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">Packagist</a>
+                <a href="https://packagist.org/packages/astral-php/astral-forge" class="docs-link" target="_blank" rel="noopener">Packagist</a>
                 ·
-                <a href="https://github.com/astral-php/astral-forge" class="text-indigo-600 hover:underline" target="_blank" rel="noopener">GitHub</a>.
+                <a href="https://github.com/astral-php/astral-forge" class="docs-link" target="_blank" rel="noopener">GitHub</a>.
             </p>
 
-            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Ce que fait 0.5</h3>
-            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-4">
+            <h3 class="docs-h3">Ce que fait 1.0</h3>
+            <ul class="docs-list">
                 <li>Wizard <code>/forge/new</code> — recettes <strong>blank</strong> · <strong>blog-lite</strong> · <strong>api-json</strong></li>
                 <li><strong>Mes projets</strong> — registre, migrate / rollback, créer un module, purge</li>
+                <li>Install from-scratch : <code>forge:env</code> + migrate CLI / setup web <code>/setup</code></li>
                 <li>Préflight PHP + Composer · jobs async sous Apache Windows (Laragon)</li>
             </ul>
-            <p class="text-gray-600 text-sm mb-3">
-                Les apps officielles (blog, forum, shop, hub) seront installables depuis Forge en mode
-                <strong>app prête</strong> (migrate oui · pas de « créer un module ») — prévu en 0.6 / vitrine.
+            <p class="docs-p docs-p--sm">
+                Élargissement recettes / Nova-by-default = <strong>Forge next</strong> (feuille 2.2 Phase 5), pas dans le contrat 1.0.
             </p>
-            <h3 class="font-semibold text-gray-800 mt-4 mb-2">Suite</h3>
-            <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mb-4">
-                <li>QA parcours complets (Win + Linux) → <strong>0.6</strong> si ajustements → <strong>1.0.0</strong> stable</li>
-                <li>Sous Laragon, renseigner souvent <code>FORGE_PHP_BIN</code> / <code>FORGE_COMPOSER_BIN</code> dans le <code>.env</code></li>
+            <h3 class="docs-h3">Laragon</h3>
+            <ul class="docs-list">
+                <li>Renseigner souvent <code>FORGE_PHP_BIN</code> / <code>FORGE_COMPOSER_BIN</code> dans le <code>.env</code> (ou <code>composer forge:env</code>)</li>
+                <li>Doc dépôt : README Forge · infos : <code>astral-informations/astral-forge/</code></li>
             </ul>
-            <pre class="bg-gray-900 text-green-400 text-xs rounded-xl p-4 overflow-x-auto mb-3"><code>composer create-project astral-php/astral-forge:^0.5 astral-forge
+            <pre class="docs-pre"><code>composer create-project astral-php/astral-forge:^1.0 astral-forge
 cd astral-forge
-cp .env.example .env
-# FORGE_PHP_BIN=...  FORGE_COMPOSER_BIN=...  (Laragon)
-php bin/console migrate
+composer forge:env
+composer forge:migrate
+# ou UI : /setup → Installer / Migrer
 composer run serve   # puis /forge</code></pre>
         </section>
 
         <!-- ─────────────────── EVOLUTIONS ─────────────────── -->
-        <section id="evolutions">
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Évolutions &amp; Backlog</h2>
-            <p class="text-gray-500 text-sm mb-6">
+        <section id="evolutions" class="docs-section">
+            <h2 class="docs-h2">Évolutions &amp; Backlog</h2>
+            <p class="docs-muted">
                 Fonctionnalités implémentées et à venir, dans l'esprit minimaliste d'Astral MVC.
             </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="docs-grid">
                 <?php
                 // [icon, titre, desc, done, priorité]
                 // priorité : 'done' | 'haute' | 'moyenne' | 'basse'
@@ -2358,9 +2359,9 @@ composer run serve   # puis /forge</code></pre>
                     ['✅', 'astral-forum (app)',            '1.0.0 — forums, FAQ, setup, UI nova-maroon — stable.',                                                                                                                    true,  'done'],
                     ['✅', 'astral-blog (app)',             '2.0.2 — blog complet, UI nova-orange.',                                                                                                                    true,  'done'],
                     ['✅', 'astral-shop (app)',             '2.0.2 — e-commerce, worker/cache, PayPal/shipping, UI nova-blue.',                                                                                                  true,  'done'],
-                    ['✅', 'astral-forge 0.5 (atelier)',    'Mes projets · migrate · module · préversion @dev (nova-red). Suite : QA → 0.6 éventuel → 1.0.',                                                                                                  true,  'done'],
-                    ['🧭', 'Forge 1.0 + vitrine apps',      'QA Win/Linux · install apps prêtes (blog/forum/shop/hub) depuis Forge · DoD.',                                                                                                                     false, 'haute'],
-                    ['📚', 'Hub = doc locale complète',     'Sync systématique hub /docs à chaque jalon feuille (Forge, Forum…). Refonte Nova hub plus tard.',                                                                                                                     false, 'haute'],
+                    ['✅', 'astral-forge 1.0.0 (stable)',   'Atelier Mes projets · migrate · module · install from-scratch · recettes blank/blog-lite/api-json (nova-red).',                                                                                                  true,  'done'],
+                    ['🧭', 'Forge next (feuille 2.2 P5)',   'Recettes Nova-by-default · catalogue apps étendu — après stabilité starter/migrations.',                                                                                                                     false, 'moyenne'],
+                    ['📚', 'Hub = Astral Docs',             'Rôle recentré (référence technique) · website = doc MVP + tutos. Sync versions à chaque jalon.',                                                                                                                     true,  'done'],
                     ['✅', 'astral-paypal / shipping',      'PayPal Orders v2 · shipping barèmes Colissimo/MR (packages dédiés).',                                                                                                  true,  'done'],
                     ['✅', 'astral-extend-orm / payment / debug', 'ORM léger, Stripe payment, debug — Packagist + sandbox.',                                                                                                                true,  'done'],
                     ['✅', 'astral-testing 0.1',             'HttpTestCase, factories, fakes — Packagist.',                                                                                                  true,  'done'],
@@ -2374,26 +2375,26 @@ composer run serve   # puis /forge</code></pre>
                 ];
 
                 $priorityBadge = [
-                    'done'    => ['bg-green-100 text-green-700',   'Implémenté'],
-                    'haute'   => ['bg-red-100 text-red-700',       '🔴 Priorité haute'],
-                    'moyenne' => ['bg-yellow-100 text-yellow-700', '🟡 Priorité moyenne'],
-                    'basse'   => ['bg-gray-100 text-gray-500',     '🟢 Priorité basse'],
+                    'done'    => ['docs-badge docs-badge--done',     'Implémenté'],
+                    'haute'   => ['docs-badge docs-badge--high',     '🔴 Priorité haute'],
+                    'moyenne' => ['docs-badge docs-badge--medium',   '🟡 Priorité moyenne'],
+                    'basse'   => ['docs-badge docs-badge--low',      '🟢 Priorité basse'],
                 ];
 
                 foreach ($items as [$icon, $titre, $desc, $done, $prio]):
                     [$badgeClass, $badgeLabel] = $priorityBadge[$prio];
                 ?>
-                <div class="bg-white rounded-xl border <?= $done ? 'border-green-200 bg-green-50' : 'border-gray-100' ?> p-5 shadow-sm relative">
-                    <span class="absolute top-3 right-3 text-xs font-semibold <?= $badgeClass ?> px-2 py-0.5 rounded-full">
+                <div class="docs-card docs-card--backlog <?= $done ? 'docs-card--done' : '' ?>">
+                    <span class="docs-card-badge <?= $badgeClass ?>">
                         <?= $badgeLabel ?>
                     </span>
-                    <div class="text-2xl mb-2"><?= $icon ?></div>
-                    <h3 class="font-semibold <?= $done ? 'text-green-800' : 'text-gray-800' ?> text-sm mb-1"><?= htmlspecialchars($titre) ?></h3>
-                    <p class="text-xs <?= $done ? 'text-green-700' : 'text-gray-500' ?>"><?= htmlspecialchars($desc) ?></p>
+                    <div class="docs-card-icon"><?= $icon ?></div>
+                    <h3 class="docs-h4 <?= $done ? 'docs-h4--done' : '' ?>"><?= htmlspecialchars($titre) ?></h3>
+                    <p class="docs-muted docs-muted--xs <?= $done ? 'docs-muted--done' : '' ?>"><?= htmlspecialchars($desc) ?></p>
                 </div>
                 <?php endforeach ?>
             </div>
         </section>
 
     </div><!-- /content -->
-</div><!-- /flex -->
+</div><!-- /docs-layout -->

@@ -43,6 +43,8 @@ return function (Router $router): void {
     // -------------------------------------------------------------------------
     $router->get('/',     HomeController::class, 'index');
     $router->get('/docs', DocsController::class, 'index');
+    $router->get('/docs/classic', DocsController::class, 'classic');
+    $router->get('/docs/:slug', DocsController::class, 'show');
 
     // -------------------------------------------------------------------------
     // Authentification (invités uniquement pour login/register)

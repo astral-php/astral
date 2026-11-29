@@ -17,11 +17,15 @@ declare(strict_types=1);
  */
 
 use App\Providers\AppServiceProvider;
+use Astral\Form\FormServiceProvider;
+use Astral\TemplateNova\TemplateServiceProvider;
 use Core\Providers\DatabaseServiceProvider;
 use Core\Providers\FrameworkServiceProvider;
 
 return [
     FrameworkServiceProvider::class,   // Session, Logger, Cache, Request, View, CSRF, ErrorHandler
     DatabaseServiceProvider::class,    // PDO (SQLite / MySQL)
+    TemplateServiceProvider::class,    // Nova Design / TemplateNova
+    FormServiceProvider::class,        // astral-form
     AppServiceProvider::class,         // DAOs, Contrôleurs applicatifs
 ];

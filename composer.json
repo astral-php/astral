@@ -2,7 +2,7 @@
     "name": "astral-php/astral",
     "description": "Astral MVC — Framework PHP 8.3+ minimaliste, moderne et orienté objet",
     "type": "project",
-    "version": "2.1.2",
+    "version": "2.1.3",
     "license": "MIT",
     "keywords": ["php", "mvc", "framework", "microframework", "di", "psr"],
     "homepage": "https://github.com/astral-php/astral",
@@ -12,7 +12,10 @@
     },
     "require": {
         "php": "^8.3",
-        "astral-php/astral-core": "^2.1"
+        "astral-php/astral-core": "^2.2",
+        "astral-php/astral-form": "^0.2",
+        "astral-php/astral-nova-design": "^1.1",
+        "league/commonmark": "2.6"
     },
     "require-dev": {
         "phpunit/phpunit": "^9.6"
@@ -29,10 +32,17 @@
     },
     "config": {
         "optimize-autoloader": true,
-        "sort-packages": true
+        "sort-packages": true,
+        "audit": {
+            "block-insecure": false
+        }
     },
     "scripts": {
-        "test": "phpunit tests/"
+        "test": "phpunit tests/",
+        "nova:publish": "php bin/nova-publish.php",
+        "post-update-cmd": [
+            "@nova:publish"
+        ]
     },
     "minimum-stability": "stable",
     "prefer-stable": true

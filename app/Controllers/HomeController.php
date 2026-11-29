@@ -28,8 +28,8 @@ final class HomeController extends AbstractController
     public function index(): Response
     {
         return $this->render('home/index', [
-            'title'    => 'Astral MVC',
-            'message'  => 'Framework PHP 8.3+ minimaliste avec DI, migrations, scaffolding, events, error handler et auth prête à l’emploi.',
+            'title'    => 'Astral Docs',
+            'message'  => 'Lecteur Markdown de la documentation Astral — même source sur GitHub. Essentiel et tutoriels sur astral-php.dev.',
             'version'  => $this->version,
             'hasUsers' => $this->userDao->count() > 0,
         ]);

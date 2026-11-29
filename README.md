@@ -1,14 +1,20 @@
-# Astral MVC — Framework PHP 8.3+ minimaliste
+# Astral Docs — Hub documentation (`astral-php/astral`)
 
 [![PHP](https://img.shields.io/badge/PHP-8.3%E2%80%938.5-777BB4?logo=php&logoColor=white)](https://www.php.net)
 [![Version](https://img.shields.io/badge/version-2.1.2-blue)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-PHPUnit%209.6-9933CC)](phpunit.xml)
 
+**Rôle :** **lecteur Markdown** de la doc Astral + sandbox (surnom interne **astral-docs**).  
+Package Packagist : `astral-php/astral` (nom inchangé).  
+**Source doc :** [`docs/*.md`](./docs/) — lisible sur [GitHub](https://github.com/astral-php/astral/tree/main/docs) **ou** via `/docs` en local.  
+**Vitrine / MVP / tutos :** [astral-php.dev](https://astral-php.dev) · contrat : [`docs/ROLE-HUB-DOCS.md`](./docs/ROLE-HUB-DOCS.md).
+
 Micro-framework MVC orienté objet, compatible **PHP 8.3 → 8.5**.
 Dépendances de production : `vlucas/phpdotenv`, `phpmailer/phpmailer` (via `astral-core`).
-Minimaliste par design, puissant par convention.
+Minimaliste par design, puissant par convention — **sans magie**.
 
+**Nouveau projet applicatif :** préférez [`astral-starter`](https://packagist.org/packages/astral-php/astral-starter).  
 **Prérequis :** PHP **≥ 8.3**. Migration depuis 1.x : voir [`UPGRADE-2.0.md`](./UPGRADE-2.0.md) et le guide [astral-core](https://github.com/astral-php/astral-core/blob/main/UPGRADE-2.0.md).
 
 ---
@@ -118,7 +124,7 @@ astral-mvc/
 │   ├── docs/               # Documentation en ligne
 │   ├── errors/             # Pages d'erreur (403, 404, 500)
 │   ├── home/
-│   ├── layout/             # Layout principal (Tailwind CDN)
+│   ├── layout/             # Layout principal (Nova Design indigo)
 │   ├── profile/
 │   └── user/
 ├── composer.json
@@ -430,7 +436,7 @@ Le moteur de vues expose `renderPartial()` et un alias court `partial()` pour in
 <?= $viewEngine->partial('partials/pagination', ['current' => $current, 'pages' => $pages, 'baseUrl' => '/users']) ?>
 ```
 
-**Partials fournis (Tailwind CSS) :**
+**Partials fournis (Nova / hub.css) :**
 
 | Partial | Rôle | Variables |
 |--------|------|-----------|

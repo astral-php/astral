@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Controllers\Admin\UserController as AdminUserController;
+use App\Docs\DocsCatalog;
+use App\Markdown\Markdown;
 use App\Controllers\Api\ArticleApiController;
 use App\Controllers\Api\CategoryApiController;
 use App\Controllers\AuthController;
@@ -121,8 +123,13 @@ final class AppServiceProvider implements ServiceProviderInterface
             auth:    $c->make(Auth::class),
         ));
 
-        $container->bind(DocsController::class, fn(Container $c) => new DocsController(
-            view: $c->make(View::class),
+        $container->singleton(Markdown::class, static fn (): Markdown => new Markdown());
+        $container->singleton(DocsCatalog::class, static fn (): DocsCatalog => new DocsCatalog());
+
+        $container->bind(DocsController::class, fn (Container $c) => new DocsController(
+            view:     $c->make(View::class),
+            catalog:  $c->make(DocsCatalog::class),
+            markdown: $c->make(Markdown::class),
         ));
 
         $container->bind(ProfileController::class, fn(Container $c) => new ProfileController(

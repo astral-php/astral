@@ -1,111 +1,95 @@
 <!DOCTYPE html>
-<html lang="fr" class="h-full bg-gray-50">
+<html lang="fr" data-nova-univers="premium" data-nova-theme="indigo" data-nova-mode="light" data-nova-canvas="pale">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($title ?? 'Astral MVC', ENT_QUOTES, 'UTF-8') ?> — Astral MVC</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
+    <meta name="theme-color" content="#4f46e5">
+    <title><?= htmlspecialchars($title ?? 'Astral Docs', ENT_QUOTES, 'UTF-8') ?> — Astral Docs</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/nova/nova.css?v=1.5.0-premium">
+    <link rel="stylesheet" href="/assets/nova/nova-icons.css?v=1.1.0">
+    <link rel="stylesheet" href="/assets/css/hub.css?v=docs-hub-lot4">
 </head>
-<body class="h-full font-sans antialiased text-gray-800">
-
-    <!-- Barre de navigation -->
-    <nav class="bg-indigo-700 shadow-lg">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-
-                <!-- Logo + version hub -->
-                <a href="/" class="flex items-center gap-2.5 text-white font-bold text-xl tracking-tight">
-                    <span class="bg-white/20 rounded-lg px-2 py-0.5 text-sm font-mono">✦</span>
-                    Astral MVC
-                    <span class="text-[11px] font-semibold font-mono tracking-wide bg-white/15 text-indigo-100 border border-white/20 rounded-full px-2 py-0.5 leading-none">
-                        v<?= htmlspecialchars($appVersion ?? '2.1.2', ENT_QUOTES, 'UTF-8') ?>
-                    </span>
-                </a>
-
-                <!-- Navigation -->
-                <ul class="flex items-center gap-5 text-sm font-medium text-indigo-100">
-
-                    <li><a href="/" class="hover:text-white transition">Accueil</a></li>
-                    <li><a href="/docs" class="hover:text-white transition">Documentation</a></li>
-
-                    <?php if ($auth->check()): ?>
-
-                        <?php if ($auth->is(\Core\Auth\Role::Admin)): ?>
-                            <li><a href="/users" class="hover:text-white transition">Utilisateurs</a></li>
-                            <li>
-                                <a href="/admin/users"
-                                   class="inline-flex items-center gap-1 bg-amber-400/20 hover:bg-amber-400/35 text-amber-200 text-xs font-semibold px-2 py-0.5 rounded-full border border-amber-400/30 transition"
-                                   title="Gestion des rôles">
-                                    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                                    </svg>
-                                    Admin
-                                </a>
-                            </li>
-                        <?php endif ?>
-
-                        <li>
-                            <a href="/profile" class="hover:text-white transition">
-                                <span class="inline-flex items-center gap-1.5">
-                                    <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold">
-                                        <?= mb_strtoupper(mb_substr($auth->name(), 0, 1)) ?>
-                                    </span>
-                                    <?= htmlspecialchars($auth->name(), ENT_QUOTES, 'UTF-8') ?>
-                                </span>
-                            </a>
-                        </li>
-
-                        <li>
-                            <form method="POST" action="/logout" class="inline">
-                                <?= $csrf->field() ?>
-                                <button type="submit" class="hover:text-white transition text-indigo-300 text-xs">
-                                    Déconnexion
-                                </button>
-                            </form>
-                        </li>
-
-                    <?php else: ?>
-                        <li><a href="/login" class="hover:text-white transition">Connexion</a></li>
-                        <li>
-                            <a href="/register"
-                               class="bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-lg transition text-xs font-semibold">
-                                Inscription
-                            </a>
-                        </li>
+<body>
+    <div class="wrap">
+        <?php
+        $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+        $navActive = $navActive ?? (
+            $path === '/' ? 'home'
+            : (str_starts_with($path, '/docs') ? 'docs'
+            : (str_starts_with($path, '/admin') ? 'admin'
+            : (str_starts_with($path, '/users') ? 'users'
+            : (str_starts_with($path, '/profile') ? 'profile' : ''))))
+        );
+        ?>
+        <header class="site-header" data-nova-header>
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span class="brand-text">
+                    <span class="brand-name">Astral Docs</span>
+                    <span class="brand-version">hub v<?= htmlspecialchars($appVersion ?? '2.1.2', ENT_QUOTES, 'UTF-8') ?></span>
+                </span>
+            </a>
+            <button
+                class="nav-toggle"
+                type="button"
+                data-nova-header-toggle
+                aria-controls="hub-nav-panel"
+                aria-expanded="false"
+                aria-label="Ouvrir le menu"
+            >
+                <span class="nav-toggle__open" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </span>
+                <span class="nav-toggle__close" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </span>
+            </button>
+            <div class="site-header-panel" id="hub-nav-panel">
+                <nav class="main-nav" aria-label="Navigation principale">
+                    <a href="/" class="<?= $navActive === 'home' ? 'is-active' : '' ?>">Accueil</a>
+                    <a href="/docs" class="<?= $navActive === 'docs' ? 'is-active' : '' ?>">Documentation</a>
+                    <a href="https://astral-php.dev/" target="_blank" rel="noopener">Site public</a>
+                    <?php if ($auth->check() && $auth->is(\Core\Auth\Role::Admin)): ?>
+                        <a href="/users" class="<?= $navActive === 'users' ? 'is-active' : '' ?>">Utilisateurs</a>
                     <?php endif ?>
-
-                </ul>
+                </nav>
+                <div class="site-header-actions">
+                    <?php if ($auth->check()): ?>
+                        <?php if ($auth->is(\Core\Auth\Role::Admin)): ?>
+                            <a class="nav-admin-chip" href="/admin/users" title="Gestion des rôles">Admin</a>
+                        <?php endif ?>
+                        <a href="/profile" class="nav-profile <?= $navActive === 'profile' ? 'is-active' : '' ?>">
+                            <span class="nav-avatar"><?= mb_strtoupper(mb_substr($auth->name(), 0, 1)) ?></span>
+                            <span class="nav-user"><?= htmlspecialchars($auth->name(), ENT_QUOTES, 'UTF-8') ?></span>
+                        </a>
+                        <form method="POST" action="/logout" class="nav-logout">
+                            <?= $csrf->field() ?>
+                            <button type="submit" class="btn btn-ghost">Déconnexion</button>
+                        </form>
+                    <?php else: ?>
+                        <a href="/login">Connexion</a>
+                        <a class="btn btn-primary" href="/register">Inscription</a>
+                    <?php endif ?>
+                </div>
             </div>
-        </div>
-    </nav>
+        </header>
 
-    <!-- Contenu principal -->
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <main>
+            <?= $viewEngine->partial('partials/flash') ?>
+            <?= $content ?>
+        </main>
 
-        <?= $viewEngine->partial('partials/flash') ?>
-
-        <?= $content ?>
-
-    </main>
-
-    <!-- Pied de page -->
-    <footer class="mt-16 border-t border-gray-200 py-6 text-center text-xs text-gray-400">
-        <span class="font-medium text-indigo-400">✦ Astral MVC</span>
-        &mdash; PHP <?= PHP_VERSION ?> &mdash; Tailwind CSS
-        &mdash; <a href="/docs" class="hover:text-indigo-400 transition">Documentation</a>
-    </footer>
-
+        <footer class="site-footer">
+            <strong>✦ Astral Docs</strong>
+            — hub technique · PHP <?= PHP_VERSION ?> · Premium indigo
+            — <a href="/docs">Documentation</a>
+            — <a href="https://astral-php.dev/" target="_blank" rel="noopener">astral-php.dev</a>
+        </footer>
+    </div>
+    <script type="module" src="/assets/nova/nova.js?v=1.5.0-premium"></script>
 </body>
 </html>
