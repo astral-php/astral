@@ -1,9 +1,9 @@
 # Astral Docs — Hub documentation (`astral-php/astral`)
 
-[![PHP](https://img.shields.io/badge/PHP-8.3%E2%80%938.5-777BB4?logo=php&logoColor=white)](https://www.php.net)
-[![Version](https://img.shields.io/badge/version-2.1.2-blue)](CHANGELOG.md)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-PHPUnit%209.6-9933CC)](phpunit.xml)
+[![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net)
+[![Version](https://img.shields.io/badge/version-2.1.3-blue)](./CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Tests](https://img.shields.io/badge/tests-PHPUnit-9933CC)](./phpunit.xml)
 
 **Rôle :** **lecteur Markdown** de la doc Astral + sandbox (surnom interne **astral-docs**).  
 Package Packagist : `astral-php/astral` (nom inchangé).  
