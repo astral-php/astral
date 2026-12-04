@@ -1,7 +1,7 @@
 # Astral Docs — Hub documentation (`astral-php/astral`)
 
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net)
-[![Version](https://img.shields.io/badge/version-2.1.3-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.4-blue)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Tests](https://img.shields.io/badge/tests-PHPUnit-9933CC)](./phpunit.xml)
 
@@ -25,9 +25,9 @@ Trois familles :
 
 | Famille | Commande | Exemples |
 |--------|----------|----------|
-| **Application** | `composer create-project` | `astral` (démo) ; **`astral-starter`** ; **`astral-blog`** ; **`astral-shop`** |
-| **Core** | dépendance Composer | **[`astral-php/astral-core`](https://github.com/astral-php/astral-core) ^2.1** |
-| **Composant** | `composer require` | form, vite, utilities, template, auth-extra, extend-orm, payment, paypal, shipping, worker, testing, debug… |
+| **Application** | `composer create-project` | `astral` (hub/docs) ; **`astral-starter`** ; **`astral-blog`** ; **`astral-forum`** ; **`astral-shop`** ; **`astral-forge`** |
+| **Core** | dépendance Composer | **[`astral-php/astral-core`](https://github.com/astral-php/astral-core) ^2.2** |
+| **Composant** | `composer require` | form, vite, utilities, template, auth-extra, nova-design, extend-orm, payment, paypal, shipping, worker, testing, debug… |
 
 ### Composants optionnels
 
@@ -50,21 +50,26 @@ Trois familles :
 
 | Package | Rôle | Statut |
 |--------|------|--------|
-| `astral-php/astral` | Démo / learning (MVC complet) | ✅ **2.1.0** |
-| `astral-php/astral-starter` | Base vierge (auth + admin + layout simple) | ✅ **0.1.2** — [Packagist](https://packagist.org/packages/astral-php/astral-starter) · [GitHub](https://github.com/astral-php/astral-starter) |
-| `astral-php/astral-blog` | Blog / CMS clé en main | ✅ **1.0.2** — [Packagist](https://packagist.org/packages/astral-php/astral-blog) · [GitHub](https://github.com/astral-php/astral-blog) |
-| `astral-php/astral-shop` | Boutique e-commerce (Stripe, PayPal, worker, shipping) | ✅ **1.5.0** — [Packagist](https://packagist.org/packages/astral-php/astral-shop) · [GitHub](https://github.com/astral-php/astral-shop) |
+| `astral-php/astral` | Hub docs / sandbox (lecteur Markdown) | ✅ **2.1.4** |
+| `astral-php/astral-starter` | Base app Nova + CLI (auth, admin) | ✅ **2.2.2** — [Packagist](https://packagist.org/packages/astral-php/astral-starter) · [GitHub](https://github.com/astral-php/astral-starter) |
+| `astral-php/astral-blog` | Blog Nova orange | ✅ **2.1.0** — [Packagist](https://packagist.org/packages/astral-php/astral-blog) · [GitHub](https://github.com/astral-php/astral-blog) |
+| `astral-php/astral-forum` | Forum Nova maroon · Markdown | ✅ **1.2.0** — [Packagist](https://packagist.org/packages/astral-php/astral-forum) · [GitHub](https://github.com/astral-php/astral-forum) |
+| `astral-php/astral-shop` | Boutique e-commerce (Stripe, PayPal, worker, shipping) | ✅ **2.0.2** — [Packagist](https://packagist.org/packages/astral-php/astral-shop) · [GitHub](https://github.com/astral-php/astral-shop) |
+| `astral-php/astral-forge` | Générateur / atelier (nova-red) | ✅ **1.0.0** — [Packagist](https://packagist.org/packages/astral-php/astral-forge) · [GitHub](https://github.com/astral-php/astral-forge) |
 
 ```bash
-composer create-project astral-php/astral:^2.0 mon-projet
-composer create-project astral-php/astral-starter mon-app
-composer create-project astral-php/astral-blog mon-blog
-composer create-project astral-php/astral-shop ma_boutique
+composer create-project astral-php/astral:^2.1 mon-docs
+composer create-project astral-php/astral-starter:^2.2 mon-app
+composer create-project astral-php/astral-blog:^2.1 mon-blog
+composer create-project astral-php/astral-forum:^1.2 mon-forum
+composer create-project astral-php/astral-shop:^2.0 ma_boutique
+composer create-project astral-php/astral-forge:^1.0 astral-forge
 composer require astral-php/astral-form
 composer require astral-php/astral-vite
 composer require astral-php/astral-utilities
 composer require astral-php/astral-template
 composer require astral-php/astral-auth-extra
+composer require astral-php/astral-nova-design
 composer require astral-php/astral-extend-orm
 composer require astral-php/astral-payment
 composer require astral-php/astral-paypal
@@ -74,10 +79,10 @@ composer require astral-php/astral-testing --dev
 composer require astral-php/astral-debug
 ```
 
-Pour les composants : enregistrer le `ServiceProvider` dans `config/dependencies.php` (voir le README de chaque dépôt). Intégration locale : sandbox workspace (non publié).
+Pour les composants : enregistrer le `ServiceProvider` dans `config/dependencies.php` (voir le README de chaque dépôt).
 
-> **Feuille 2.1 :** hub **2.1.0** + **astral-core ^2.1** (PHP 8.3+).  
-> Doc publique : cette page + [`/docs`](./views/docs/index.php) · organisation [Packagist](https://packagist.org/packages/astral-php/) · [GitHub](https://github.com/astral-php).
+> **Feuille 2.2 :** hub **2.1.4** · **astral-core ^2.2** · **nova-design ^1.2** (PHP 8.3+).  
+> Nouveau projet app → **`astral-starter:^2.2`**. Doc : cette page + `/docs` · [Packagist](https://packagist.org/packages/astral-php/) · [GitHub](https://github.com/astral-php).
 
 ---
 
@@ -139,27 +144,27 @@ astral-mvc/
 
 ### Via Composer (recommandé)
 
-Crée un projet à partir de la branche **2.x** (actuelle : **2.1.0**) :
+Hub docs (actuelle : **2.1.4**) :
 
 ```bash
-composer create-project astral-php/astral:^2.0 mon-projet
-cd mon-projet
+composer create-project astral-php/astral:^2.1 mon-docs
+cd mon-docs
 cp .env.example .env   # puis adaptez les valeurs
 ```
 
-Pour figer exactement la **2.1.0** :
+Pour figer exactement la **2.1.4** :
 
 ```bash
-composer create-project astral-php/astral:2.1.0 mon-projet
+composer create-project astral-php/astral:2.1.4 mon-docs
 ```
 
-Boutique e-commerce :
+Nouveau projet applicatif (recommandé) :
 
 ```bash
-composer create-project astral-php/astral-shop ma_boutique
+composer create-project astral-php/astral-starter:^2.2 mon-app
 ```
 
-Dépend de [`astral-php/astral-core`](https://github.com/astral-php/astral-core) **^2.1**.
+Dépend de [`astral-php/astral-core`](https://github.com/astral-php/astral-core) **^2.2**.
 
 ### Depuis un clone Git
 

@@ -7,11 +7,26 @@ et ce projet respecte le [Versioning Sémantique](https://semver.org/lang/fr/).
 
 ---
 
+## [2.1.4] — 2026-12-04 (feuille 2.2 · lot 2.2b-1)
+
+### Modifié
+
+- README + `/docs` classic : versions écosystème alignées (starter **2.2.2**, blog **2.1.0**, forum **1.2.0**, shop **2.0.2**, forge **1.0.0**)
+- `create-project` hub `astral:^2.1` · fallback `APP_VERSION` **2.1.4**
+- Require `astral-nova-design:^1.2` (Nova CSS 1.5)
+
+## [2.1.3] — 2026-11-29
+
+### Ajouté
+
+- Lecteur Markdown `docs/*.md` (`DocsCatalog` + highlight) · contrat [`docs/ROLE-HUB-DOCS.md`](./docs/ROLE-HUB-DOCS.md)
+- Assets Nova publiés · badges README (4) · hub recentré **astral-docs**
+
 ## [2.1.2] — 2026-11-08
 
 ### Modifié
 
-- `/docs` : rattrapage écosystème — **forge 0.5 @dev**, forum **1.0**, shop **2.0** (nova-blue), versions starter/blog/core corrigées ; nav Composants + backlog Évolutions
+- `/docs` : rattrapage écosystème — forge, forum, shop, versions starter/blog/core ; nav Composants + backlog Évolutions
 
 ## [2.1.1] — 2026-10-31
 

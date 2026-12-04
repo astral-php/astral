@@ -44,9 +44,9 @@
                 ],
                 'Composants' => [
                     'ecosystem'       => 'Apps / Core / Composants',
-                    'astral-starter'  => 'astral-starter 2.1',
-                    'astral-blog'     => 'astral-blog 2.0',
-                    'astral-forum'    => 'astral-forum 1.0',
+                    'astral-starter'  => 'astral-starter 2.2',
+                    'astral-blog'     => 'astral-blog 2.1',
+                    'astral-forum'    => 'astral-forum 1.2',
                     'astral-shop'     => 'astral-shop 2.0',
                     'astral-forge'    => 'astral-forge 1.0',
                 ],
@@ -163,29 +163,29 @@
                     <a class="docs-link" href="https://astral-php.dev/docs" target="_blank" rel="noopener">astral-php.dev</a>.
                     Ce hub reste la <strong class="docs-hero-strong">documentation technique approfondie</strong>.
                     <span class="docs-hero-meta">
-                        Hub docs <strong>v2.1.2</strong>
+                        Hub docs <strong>v2.1.4</strong>
                         · <code class="docs-hero-code">astral-core</code> ^2.2 — PHP 8.3+ —
-                        starter · blog · forum · shop · forge 1.0 · rôle interne <strong>astral-docs</strong>.
+                        starter 2.2 · blog 2.1 · forum 1.2 · shop · forge 1.0 · rôle <strong>astral-docs</strong>.
                     </span>
                 </p>
             </div>
 
             <h2 class="docs-h2" id="intro-install">Installation rapide</h2>
             <p class="docs-p docs-p--sm">
-                Hub / démo (branche <strong>2.x</strong>, actuelle <strong>2.1.2</strong>) :
+                Hub docs (branche <strong>2.x</strong>, actuelle <strong>2.1.4</strong>) :
             </p>
             <?php codeBlock('bash', <<<'CODE'
-composer create-project astral-php/astral:^2.1 mon-projet
-cd mon-projet
+composer create-project astral-php/astral:^2.1 mon-docs
+cd mon-docs
 cp .env.example .env
 # éditer .env puis :
 php -S localhost:8080 -t public
 CODE) ?>
             <p class="docs-muted docs-muted--xs">
-                Apps officielles (feuille 2.1) :
-                <code class="docs-code">astral-starter:^2.1</code>
-                · <code class="docs-code">astral-blog:^2.0</code>
-                · <code class="docs-code">astral-forum:^1.0</code>
+                Apps officielles (feuille 2.2) :
+                <code class="docs-code">astral-starter:^2.2</code>
+                · <code class="docs-code">astral-blog:^2.1</code>
+                · <code class="docs-code">astral-forum:^1.2</code>
                 · <code class="docs-code">astral-shop:^2.0</code>
                 · <code class="docs-code">astral-forge:^1.0</code> (stable)
                 — détails dans <a href="#ecosystem" class="docs-link">Apps / Core / Composants</a>.
@@ -1338,7 +1338,7 @@ CODE) ?>
             <?php codeBlock('env', <<<'CODE'
 # Application
 APP_NAME="Mon Application"
-APP_VERSION=2.1.2
+APP_VERSION=2.1.4
 APP_ENV=development        # development | production
 APP_DEBUG=true             # true → stack trace 500 + dump utile en dev
 APP_TIMEZONE=Europe/Paris
@@ -2047,7 +2047,7 @@ CODE) ?>
                 Orientation produit :
                 les <strong>applications</strong> s’installent via <code>composer create-project</code>,
                 les <strong>composants</strong> via <code>composer require</code>,
-                la fondation partagée est <code class="docs-code docs-code--xs">astral-php/astral-core</code> <strong>^2.1</strong>
+                la fondation partagée est <code class="docs-code docs-code--xs">astral-php/astral-core</code> <strong>^2.2</strong>
                 (<a href="https://github.com/astral-php/astral-core" class="docs-link" target="_blank" rel="noopener">GitHub</a>).
             </p>
             <div class="docs-grid docs-grid--3">
@@ -2084,7 +2084,7 @@ CODE) ?>
                     <tbody class="docs-tbody">
                         <tr class="docs-tr docs-tr--core">
                             <td class="docs-td docs-td--mono">astral-php/astral-core</td>
-                            <td class="docs-td">Moteur (HTTP, DI, router, auth, DAO, vues, CLI) — fondation <strong>^2.1</strong> (PHP 8.3+, Role enum).</td>
+                            <td class="docs-td">Moteur (HTTP, DI, router, auth, DAO, vues, CLI) — fondation <strong>^2.2</strong> (PHP 8.3+, Role enum).</td>
                             <td class="docs-td">
                                 <a href="https://github.com/astral-php/astral-core" class="docs-link" target="_blank" rel="noopener">GitHub</a>
                                 ·
@@ -2122,7 +2122,7 @@ CODE) ?>
                                 <strong>Application</strong> base vierge — auth, admin, UI nova-green.
                                 Voir <a href="#astral-starter" class="docs-link">section dédiée</a>.
                             </td>
-                            <td class="docs-td docs-td--ok docs-td--xs">2.1.2</td>
+                            <td class="docs-td docs-td--ok docs-td--xs">2.2.2</td>
                         </tr>
                         <tr class="docs-tr docs-tr--app">
                             <td class="docs-td docs-td--mono">astral-php/astral-blog</td>
@@ -2130,15 +2130,15 @@ CODE) ?>
                                 <strong>Application</strong> blog — UI nova-orange.
                                 Voir <a href="#astral-blog" class="docs-link">section dédiée</a>.
                             </td>
-                            <td class="docs-td docs-td--ok docs-td--xs">2.0.2</td>
+                            <td class="docs-td docs-td--ok docs-td--xs">2.1.0</td>
                         </tr>
                         <tr class="docs-tr docs-tr--app">
                             <td class="docs-td docs-td--mono">astral-php/astral-forum</td>
                             <td class="docs-td">
-                                <strong>Application</strong> forum communauté — UI nova-maroon.
+                                <strong>Application</strong> forum communauté — UI nova-maroon · Markdown.
                                 Voir <a href="#astral-forum" class="docs-link">section dédiée</a>.
                             </td>
-                            <td class="docs-td docs-td--ok docs-td--xs">1.0.0</td>
+                            <td class="docs-td docs-td--ok docs-td--xs">1.2.0</td>
                         </tr>
                         <tr class="docs-tr docs-tr--app">
                             <td class="docs-td docs-td--mono">astral-php/astral-shop</td>
@@ -2179,17 +2179,17 @@ CODE) ?>
                 (idem pour <code>astral-vite</code>, <code>astral-utilities</code>, <code>astral-template</code>, <code>astral-auth-extra</code>,
                 <code>astral-extend-orm</code>, <code>astral-payment</code>, <code>astral-debug</code>),
                 puis enregistrement du <code>ServiceProvider</code> dans <code>config/dependencies.php</code>.
-                Cible feuille 2.1 : <strong>PHP 8.3+</strong> / <code>astral-core:^2.1</code> pour le hub et les apps officielles (composants infra encore en migration P6). Validés en sandbox locale (MailPit / Stripe test).
+                Cible feuille 2.2 : <strong>PHP 8.3+</strong> / <code>astral-core:^2.2</code> pour le hub et les apps officielles. Validés en sandbox locale (MailPit / Stripe test).
             </p>
         </section>
 
         <!-- ─────────────────── ASTRAL-STARTER ─────────────────── -->
         <section id="astral-starter" class="docs-section">
-            <h2 class="docs-h2">astral-starter <span class="docs-badge docs-badge--green">2.1.2</span></h2>
+            <h2 class="docs-h2">astral-starter <span class="docs-badge docs-badge--green">2.2.2</span></h2>
             <p class="docs-p docs-p--sm">
-                Application <strong>from scratch</strong> : base vierge (PHP 8.3+, <code>astral-core:^2.1</code>, UI <strong>nova-green</strong>).
+                Application <strong>from scratch</strong> : base Nova + CLI (PHP 8.3+, <code>astral-core:^2.2</code>, UI <strong>nova-green</strong>).
                 Installation :
-                <code class="docs-code docs-code--xs">composer create-project astral-php/astral-starter:^2.1 mon-app</code>
+                <code class="docs-code docs-code--xs">composer create-project astral-php/astral-starter:^2.2 mon-app</code>
                 ·
                 <a href="https://packagist.org/packages/astral-php/astral-starter" class="docs-link" target="_blank" rel="noopener">Packagist</a>
                 ·
@@ -2211,11 +2211,11 @@ CODE) ?>
 
         <!-- ─────────────────── ASTRAL-BLOG ─────────────────── -->
         <section id="astral-blog" class="docs-section">
-            <h2 class="docs-h2">astral-blog <span class="docs-badge docs-badge--orange">2.0.2</span></h2>
+            <h2 class="docs-h2">astral-blog <span class="docs-badge docs-badge--orange">2.1.0</span></h2>
             <p class="docs-p docs-p--sm">
-                Application blog complète (<code>create-project</code>), UI <strong>nova-orange</strong>, core ^2.1.
+                Application blog complète (<code>create-project</code>), UI <strong>nova-orange</strong>, core ^2.2.
                 Installation :
-                <code class="docs-code docs-code--xs">composer create-project astral-php/astral-blog:^2.0 mon-blog</code>
+                <code class="docs-code docs-code--xs">composer create-project astral-php/astral-blog:^2.1 mon-blog</code>
                 ·
                 <a href="https://packagist.org/packages/astral-php/astral-blog" class="docs-link" target="_blank" rel="noopener">Packagist</a>
                 ·
@@ -2234,7 +2234,7 @@ CODE) ?>
             </ul>
 
             <h3 class="docs-h3">Démarrage</h3>
-            <pre class="docs-pre"><code>composer create-project astral-php/astral-blog:^2.0 mon-blog
+            <pre class="docs-pre"><code>composer create-project astral-php/astral-blog:^2.1 mon-blog
 cd mon-blog
 cp .env.example .env
 php bin/console migrate
@@ -2246,11 +2246,11 @@ composer run serve</code></pre>
 
         <!-- ─────────────────── ASTRAL-FORUM ─────────────────── -->
         <section id="astral-forum" class="docs-section">
-            <h2 class="docs-h2">astral-forum <span class="docs-badge docs-badge--rose">1.0.0</span></h2>
+            <h2 class="docs-h2">astral-forum <span class="docs-badge docs-badge--rose">1.2.0</span></h2>
             <p class="docs-p docs-p--sm">
-                Forum communauté (<code>create-project</code>), UI <strong>nova-maroon</strong>, core ^2.1 — jalon <strong>1.0.0</strong> stable.
+                Forum communauté (<code>create-project</code>), UI <strong>nova-maroon</strong>, core ^2.2 — jalon <strong>1.2.0</strong> (Markdown · seed · pale).
                 Installation :
-                <code class="docs-code docs-code--xs">composer create-project astral-php/astral-forum:^1.0 mon-forum</code>
+                <code class="docs-code docs-code--xs">composer create-project astral-php/astral-forum:^1.2 mon-forum</code>
                 ·
                 <a href="https://packagist.org/packages/astral-php/astral-forum" class="docs-link" target="_blank" rel="noopener">Packagist</a>
                 ·
@@ -2259,15 +2259,15 @@ composer run serve</code></pre>
             <p class="docs-callout docs-callout-warn">
                 App <strong>prête à l’emploi</strong> (pas d’ajout de modules via Forge atelier).
             </p>
-            <h3 class="docs-h3">Fonctionnalités (1.0)</h3>
+            <h3 class="docs-h3">Fonctionnalités (1.2)</h3>
             <ul class="docs-list">
-                <li>Forums, sujets, messages · recherche · notifications</li>
-                <li>Rôles communauté · FAQ rédacteur · setup initial</li>
-                <li>UI Nova Maroon Light</li>
+                <li>Forums, sujets, messages · Markdown assaini · FAQ</li>
+                <li>Rôles communauté · setup initial · seed démo</li>
+                <li>UI Nova Maroon Light · canvas pale</li>
             </ul>
-            <pre class="docs-pre"><code>composer create-project astral-php/astral-forum:^1.0 mon-forum
+            <pre class="docs-pre"><code>composer create-project astral-php/astral-forum:^1.2 mon-forum
 cd mon-forum
-cp .env.example .env
+composer nova:publish
 php bin/console migrate</code></pre>
         </section>
 
