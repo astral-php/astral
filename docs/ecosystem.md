@@ -24,7 +24,7 @@ composer create-project astral-php/astral-starter:^2.2 mon-app
 | [`astral-php/astral-forum`](https://packagist.org/packages/astral-php/astral-forum) | **1.2.0** | Forum Nova maroon · Markdown | `create-project astral-php/astral-forum:^1.2 mon-forum` |
 | [`astral-php/astral-shop`](https://packagist.org/packages/astral-php/astral-shop) | **2.0.2** | Boutique (Stripe / PayPal / shipping) | `create-project astral-php/astral-shop:^2.0 ma_boutique` |
 | [`astral-php/astral-forge`](https://packagist.org/packages/astral-php/astral-forge) | **1.0.0** | Générateur / atelier (nova-red) | voir [Astral Forge](forge.md) |
-| [`astral-php/astral-deploy`](https://packagist.org/packages/astral-php/astral-deploy) | **2.1.x** | Déploiement (Nova white) — polish / tag 2.2b en cours | selon README dépôt |
+| [`astral-php/astral-deploy`](https://github.com/astral-php/astral-deploy) | **2.2.0** | Déploiement (Nova white) · manifest / FTP/SFTP | `create-project astral-php/astral-deploy:^2.2 astral-deploy` |
 
 Après un `create-project` Nova :
 
