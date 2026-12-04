@@ -28,6 +28,7 @@ return [
     [
         'label' => 'Écosystème',
         'items' => [
+            ['slug' => 'ecosystem', 'title' => 'Apps / Core / Composants', 'file' => 'ecosystem.md'],
             ['slug' => 'forge', 'title' => 'Astral Forge', 'file' => 'forge.md'],
             ['slug' => 'role-hub', 'title' => 'Rôle hub / website', 'file' => 'ROLE-HUB-DOCS.md'],
         ],

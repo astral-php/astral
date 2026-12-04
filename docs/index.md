@@ -20,7 +20,8 @@ Cette documentation est écrite en **Markdown** dans le dépôt. Vous pouvez :
 1. [Installation](installation.md)
 2. [Structure](structure.md)
 3. [Router](routing.md) · [Container](container.md) · [Migrations](migrations.md)
-4. Sur le site : [Créer la BD + migrate](https://astral-php.dev/tutoriels/creer-bd-migrate)
+4. [Écosystème](ecosystem.md) — apps, core, composants
+5. Sur le site : [Créer la BD + migrate](https://astral-php.dev/tutoriels/creer-bd-migrate)
 
 ## Nouveau projet applicatif
 
@@ -31,3 +32,4 @@ composer create-project astral-php/astral-starter:^2.2 mon-app
 ```
 
 Le hub `astral-php/astral` = **documentation + sandbox**. Le starter = base de prod.
+Catalogue : [Apps / Core / Composants](ecosystem.md).
