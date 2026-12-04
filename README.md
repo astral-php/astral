@@ -1,7 +1,7 @@
 # Astral Docs — Hub documentation (`astral-php/astral`)
 
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net)
-[![Version](https://img.shields.io/badge/version-2.1.4-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.5-blue)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Tests](https://img.shields.io/badge/tests-PHPUnit-9933CC)](./phpunit.xml)
 
@@ -50,7 +50,7 @@ Trois familles :
 
 | Package | Rôle | Statut |
 |--------|------|--------|
-| `astral-php/astral` | Hub docs / sandbox (lecteur Markdown) | ✅ **2.1.4** |
+| `astral-php/astral` | Hub docs / sandbox (lecteur Markdown) | ✅ **2.1.5** |
 | `astral-php/astral-starter` | Base app Nova + CLI (auth, admin) | ✅ **2.2.2** — [Packagist](https://packagist.org/packages/astral-php/astral-starter) · [GitHub](https://github.com/astral-php/astral-starter) |
 | `astral-php/astral-blog` | Blog Nova orange | ✅ **2.1.0** — [Packagist](https://packagist.org/packages/astral-php/astral-blog) · [GitHub](https://github.com/astral-php/astral-blog) |
 | `astral-php/astral-forum` | Forum Nova maroon · Markdown | ✅ **1.2.0** — [Packagist](https://packagist.org/packages/astral-php/astral-forum) · [GitHub](https://github.com/astral-php/astral-forum) |
@@ -81,7 +81,7 @@ composer require astral-php/astral-debug
 
 Pour les composants : enregistrer le `ServiceProvider` dans `config/dependencies.php` (voir le README de chaque dépôt).
 
-> **Feuille 2.2 :** hub **2.1.4** · **astral-core ^2.2** · **nova-design ^1.2** (PHP 8.3+).  
+> **Feuille 2.2 :** hub **2.1.5** · **astral-core ^2.2** · **nova-design ^1.2** (PHP 8.3+).  
 > Nouveau projet app → **`astral-starter:^2.2`**. Doc : cette page + `/docs` · [Packagist](https://packagist.org/packages/astral-php/) · [GitHub](https://github.com/astral-php).
 
 ---
@@ -144,7 +144,7 @@ astral-mvc/
 
 ### Via Composer (recommandé)
 
-Hub docs (actuelle : **2.1.4**) :
+Hub docs (actuelle : **2.1.5**) :
 
 ```bash
 composer create-project astral-php/astral:^2.1 mon-docs
@@ -152,10 +152,10 @@ cd mon-docs
 cp .env.example .env   # puis adaptez les valeurs
 ```
 
-Pour figer exactement la **2.1.4** :
+Pour figer exactement la **2.1.5** :
 
 ```bash
-composer create-project astral-php/astral:2.1.4 mon-docs
+composer create-project astral-php/astral:2.1.5 mon-docs
 ```
 
 Nouveau projet applicatif (recommandé) :

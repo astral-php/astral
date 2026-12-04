@@ -7,6 +7,16 @@ et ce projet respecte le [Versioning Sémantique](https://semver.org/lang/fr/).
 
 ---
 
+## [2.1.5] — 2026-12-04
+
+### Ajouté
+
+- Page Markdown [`docs/ecosystem.md`](./docs/ecosystem.md) — Apps / Core / Composants (nav Écosystème)
+
+### Modifié
+
+- Fallbacks version hub (`APP_VERSION` / vues) alignés **2.1.5**
+
 ## [2.1.4] — 2026-12-04 (feuille 2.2 · lot 2.2b-1)
 
 ### Modifié

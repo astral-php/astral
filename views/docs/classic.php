@@ -163,7 +163,7 @@
                     <a class="docs-link" href="https://astral-php.dev/docs" target="_blank" rel="noopener">astral-php.dev</a>.
                     Ce hub reste la <strong class="docs-hero-strong">documentation technique approfondie</strong>.
                     <span class="docs-hero-meta">
-                        Hub docs <strong>v2.1.4</strong>
+                        Hub docs <strong>v2.1.5</strong>
                         · <code class="docs-hero-code">astral-core</code> ^2.2 — PHP 8.3+ —
                         starter 2.2 · blog 2.1 · forum 1.2 · shop · forge 1.0 · rôle <strong>astral-docs</strong>.
                     </span>
@@ -172,7 +172,7 @@
 
             <h2 class="docs-h2" id="intro-install">Installation rapide</h2>
             <p class="docs-p docs-p--sm">
-                Hub docs (branche <strong>2.x</strong>, actuelle <strong>2.1.4</strong>) :
+                Hub docs (branche <strong>2.x</strong>, actuelle <strong>2.1.5</strong>) :
             </p>
             <?php codeBlock('bash', <<<'CODE'
 composer create-project astral-php/astral:^2.1 mon-docs
@@ -1338,7 +1338,7 @@ CODE) ?>
             <?php codeBlock('env', <<<'CODE'
 # Application
 APP_NAME="Mon Application"
-APP_VERSION=2.1.4
+APP_VERSION=2.1.5
 APP_ENV=development        # development | production
 APP_DEBUG=true             # true → stack trace 500 + dump utile en dev
 APP_TIMEZONE=Europe/Paris

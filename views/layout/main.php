@@ -30,7 +30,7 @@
                 <span class="brand-mark" aria-hidden="true">✦</span>
                 <span class="brand-text">
                     <span class="brand-name">Astral Docs</span>
-                    <span class="brand-version">hub v<?= htmlspecialchars($appVersion ?? '2.1.4', ENT_QUOTES, 'UTF-8') ?></span>
+                    <span class="brand-version">hub v<?= htmlspecialchars($appVersion ?? '2.1.5', ENT_QUOTES, 'UTF-8') ?></span>
                 </span>
             </a>
             <button

@@ -1,6 +1,6 @@
 # Écosystème Astral
 
-Trois familles Composer. Versions à jour **feuille 2.2** (hub **2.1.4**).
+Trois familles Composer. Versions à jour **feuille 2.2** (hub **2.1.5**).
 
 | Famille | Commande | Exemples |
 |---------|----------|----------|
@@ -18,7 +18,7 @@ composer create-project astral-php/astral-starter:^2.2 mon-app
 
 | Package | Version | Rôle | Install |
 |---------|---------|------|---------|
-| [`astral-php/astral`](https://packagist.org/packages/astral-php/astral) | **2.1.4** | Hub docs / sandbox (lecteur Markdown) | `create-project astral-php/astral:^2.1 mon-docs` |
+| [`astral-php/astral`](https://packagist.org/packages/astral-php/astral) | **2.1.5** | Hub docs / sandbox (lecteur Markdown) | `create-project astral-php/astral:^2.1 mon-docs` |
 | [`astral-php/astral-starter`](https://packagist.org/packages/astral-php/astral-starter) | **2.2.2** | Base app Nova + CLI (auth, admin) | `create-project astral-php/astral-starter:^2.2 mon-app` |
 | [`astral-php/astral-blog`](https://packagist.org/packages/astral-php/astral-blog) | **2.1.0** | Blog Nova orange | `create-project astral-php/astral-blog:^2.1 mon-blog` |
 | [`astral-php/astral-forum`](https://packagist.org/packages/astral-php/astral-forum) | **1.2.0** | Forum Nova maroon · Markdown | `create-project astral-php/astral-forum:^1.2 mon-forum` |
